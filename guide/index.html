@@ -91,7 +91,7 @@ h1, h2 { text-wrap: balance; }
 .zoom, .layer, .fx { position: absolute; inset: 0; }
 .zoom { overflow: hidden; }
 .layer { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+.dim { position: absolute; inset: 0; background: rgb(14,12,40); opacity: 0; }
 .flash { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
 .typing { clip-path: inset(0 100% 0 0); }
 .hold { position: absolute; left: 0; top: 0; opacity: 0; overflow: visible; pointer-events: none; }
@@ -214,7 +214,7 @@ body { margin: 0; }
   <section class="chapter" id="browse" aria-labelledby="browse-title">
     <header>
       <h2 id="browse-title">모아보기</h2>
-      <p>영역과 학년별로 모인 활동을 열어 보고, 빈 칸은 언제든 채우고, 검색으로 찾아요.</p>
+      <p>학년과 영역별로 모인 활동을 열어 보고, 빈 칸은 언제든 채우고, 돋보기로 찾아요.</p>
     </header>
     <div class="player" data-chapter="browse"></div>
     <div class="list"></div>
@@ -223,7 +223,7 @@ body { margin: 0; }
   <section class="chapter" id="document" aria-labelledby="document-title">
     <header>
       <h2 id="document-title">문서 넣기</h2>
-      <p>보고서·발표 자료 같은 PDF·한글·워드 파일을 활동에 함께 넣어 둬요. 넣은 문서는 다른 앱으로 열거나 보낼 수 있어요.</p>
+      <p>보고서·발표 자료 같은 PDF·한글·워드 파일을 활동에 바로 넣거나, ＋로 정리함에 모아 둬요. 넣은 문서는 다른 앱으로 열거나 보낼 수 있어요.</p>
     </header>
     <div class="player" data-chapter="document"></div>
     <div class="list"></div>
@@ -259,7 +259,7 @@ body { margin: 0; }
   <section class="chapter" id="move" aria-labelledby="move-title">
     <header>
       <h2 id="move-title">새 폰으로 옮기기</h2>
-      <p>폰을 바꿨다면 새 폰에 앱을 깔고, 구글 드라이브에 올려 둔 백업으로 기록을 되살려요.</p>
+      <p>폰을 바꿨다면 새 폰에 앱을 깔고, 구글 드라이브나 폰에 둔 백업 파일로 기록을 되살려요.</p>
     </header>
     <div class="player" data-chapter="move"></div>
     <div class="list"></div>
@@ -287,7 +287,7 @@ body { margin: 0; }
 <script>
 (() => {
   // 장면 그림의 판 위치·타자 줄·긴 화면 (캡처에서 잰 값, tools/make_frames.py → page/img/<장>/meta.json)
-  const META = {"backup": {"sheets": {"connect": {"top": 0.5551, "base": "settings"}, "export": {"top": 0.7832, "base": "after"}}, "typing": {}, "tall": {}, "dialogs": {"account": {"base": "settings", "dim": 0.318}, "making": {"base": "after", "dim": 0.402}, "uploading": {"base": "after", "dim": 0.402}}, "size": [720, 1460]}, "browse": {"sheets": {}, "typing": {"answer": {"layer": "base", "empty": "answer-empty", "done": "kb-typed", "chars": 26, "lines": [{"x": 0.1243, "y": 0.2966, "w": 0.6868, "h": 0.0171}]}, "search": {"layer": "base", "empty": "search-empty", "done": "search", "chars": 2, "lines": [{"x": 0.1562, "y": 0.0839, "w": 0.0694, "h": 0.0284}]}}, "tall": {}, "size": [720, 1460]}, "capture": {"sheets": {"plus": {"top": 0.8024, "base": "home"}, "sheet": {"top": 0.3829, "base": "home"}, "sheet-club": {"top": 0.3829, "base": "home"}, "sheet-memo": {"top": 0.3829, "base": "home"}, "memo-only": {"top": 0.5075, "base": "inbox"}, "pick-act": {"top": 0.0, "base": "inbox"}, "memo-empty": {"top": 0.3829, "base": "home"}}, "typing": {"memo": {"layer": "sheet", "empty": "memo-empty", "done": "sheet-memo", "chars": 14, "lines": [{"x": 0.0854, "y": 0.7932, "w": 0.5396, "h": 0.0264}]}}, "tall": {}, "size": [720, 1460]}, "document": {"sheets": {"menu": {"top": 0.7664, "base": "top"}, "add-menu": {"top": 0.8024, "base": "top"}, "doc-sheet": {"top": 0.7664, "base": "doc-list"}}, "typing": {}, "tall": {"detail": {"h": 1.2562, "scroll": 0.2562, "match": 0.18}}, "dialogs": {}, "size": [720, 1460]}, "export": {"sheets": {"sheet": {"top": 0.4404, "base": "settings"}, "where": {"top": 0.7832, "base": "settings"}, "sheet-check": {"top": 0.4404, "base": "settings"}}, "typing": {}, "tall": {}, "dialogs": {"making": {"base": "settings", "dim": 0.409}}, "size": [720, 1460]}, "move": {"sheets": {}, "typing": {}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "organize": {"sheets": {}, "typing": {"name": {"layer": "base", "empty": "name-empty", "done": "card1-typed", "chars": 11, "lines": [{"x": 0.1243, "y": 0.2558, "w": 0.5097, "h": 0.0284}]}, "motive": {"layer": "base", "empty": "motive-empty", "done": "card2-typed", "chars": 29, "lines": [{"x": 0.1243, "y": 0.3113, "w": 0.6368, "h": 0.0171}, {"x": 0.1243, "y": 0.3342, "w": 0.1458, "h": 0.0284}]}}, "tall": {"detail": {"h": 1.6277, "scroll": 0.6277, "match": 0.02}}, "size": [720, 1460]}, "settings": {"sheets": {"week": {"top": 0.6788, "base": "mid"}, "week-mon": {"top": 0.6788, "base": "mid"}, "week-picked": {"top": 0.6788, "base": "mid"}, "lock": {"top": 0.5668, "base": "mid-days"}}, "typing": {}, "tall": {}, "dialogs": {"time": {"base": "mid-days", "dim": 0.6}}, "size": [720, 1460]}, "start": {"sheets": {}, "typing": {}, "tall": {}, "dialogs": {"cam": {"base": "home-empty", "dim": 0.179}, "notify": {"base": "home-one", "dim": 0.401}, "notify-perm": {"base": "home-one", "dim": 0.179}}, "size": [720, 1460]}, "subject": {"sheets": {"plus": {"top": 0.8024, "base": "home"}, "sheet": {"top": 0.3829, "base": "home"}, "sheet-seteuk": {"top": 0.3277, "base": "home"}, "picker": {"top": 0.0, "base": "home"}, "search": {"top": 0.0, "base": "home"}, "sheet-chem": {"top": 0.3277, "base": "home"}, "science": {"top": 0.0, "base": "subjects"}, "search-empty": {"top": 0.0, "base": "home"}}, "typing": {"search": {"layer": "sheet", "empty": "search-empty", "done": "search", "chars": 2, "lines": [{"x": 0.1569, "y": 0.1596, "w": 0.2118, "h": 0.0168}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "trophy": {"sheets": {"menu": {"top": 0.6825, "base": "tab-daesu"}, "start-empty": {"top": 0.5914, "base": "tab"}, "start": {"top": 0.5914, "base": "tab"}, "pick": {"top": 0.8024, "base": "tab"}, "finish": {"top": 0.6058, "base": "tab"}, "finish-memo": {"top": 0.6058, "base": "tab"}, "pick-hall": {"top": 0.8024, "base": "hall"}, "upload": {"top": 0.4356, "base": "hall"}, "memo-empty": {"top": 0.6058, "base": "tab"}, "name-empty": {"top": 0.5914, "base": "tab"}}, "typing": {"memo": {"layer": "sheet", "empty": "memo-empty", "done": "finish-memo", "chars": 8, "lines": [{"x": 0.3486, "y": 0.8558, "w": 0.3528, "h": 0.0168}]}, "name": {"layer": "sheet", "empty": "name-empty", "done": "start", "chars": 6, "lines": [{"x": 0.2972, "y": 0.7384, "w": 0.1674, "h": 0.0168}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}};
+  const META = {"backup": {"sheets": {"connect": {"top": 0.4545, "base": "settings"}, "drive-sheet": {"top": 0.7377, "base": "after"}, "export": {"top": 0.6736, "base": "after"}}, "typing": {"pw": {"layer": "base", "empty": "pw-empty", "done": "password-typed", "chars": 10, "lines": [{"x": 0.1229, "y": 0.2842, "w": 0.1771, "h": 0.0171}]}}, "tall": {}, "dialogs": {"mobile": {"box": [84, 998, 1356, 1840], "base": "connected", "dim": 0.42}, "making": {"box": [84, 1142, 1356, 1700], "base": "connected", "dim": 0.42}, "uploading": {"box": [84, 1042, 1356, 1798], "base": "connected", "dim": 0.42}}, "size": [720, 1460]}, "browse": {"sheets": {}, "typing": {"answer": {"layer": "base", "empty": "answer-empty", "done": "card-typed", "chars": 23, "lines": [{"x": 0.1222, "y": 0.2452, "w": 0.6417, "h": 0.0175}]}, "search": {"layer": "base", "empty": "search-empty", "done": "search-result", "chars": 3, "lines": [{"x": 0.2375, "y": 0.0199, "w": 0.1, "h": 0.0271}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "capture": {"sheets": {"plus": {"top": 0.7188, "base": "home"}, "sheet": {"top": 0.3363, "base": "home"}, "sheet-club": {"top": 0.3363, "base": "home"}, "sheet-memo": {"top": 0.3363, "base": "home"}, "memo-only": {"top": 0.3363, "base": "home"}, "pick-act": {"top": 0.0, "base": "inbox"}, "memo-empty": {"top": 0.3363, "base": "home"}}, "typing": {"memo": {"layer": "sheet", "empty": "memo-empty", "done": "sheet-memo", "chars": 11, "lines": [{"x": 0.1368, "y": 0.8021, "w": 0.2875, "h": 0.0175}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "document": {"sheets": {"menu": {"top": 0.676, "base": "act-top"}, "add-menu": {"top": 0.7702, "base": "act-top"}, "doc-sheet": {"top": 0.5253, "base": "doc-list"}, "plus-menu": {"top": 0.7195, "base": "subj-all"}, "doc-save": {"top": 0.214, "base": "subj-all"}}, "typing": {}, "tall": {"detail": {"h": 1.7908, "scroll": 0.7908, "match": 14.11}}, "dialogs": {"doc-delete": {"base": "doc-list", "dim": 0.413}}, "size": [720, 1460]}, "export": {"sheets": {"sheet": {"top": 0.3627, "base": "settings"}, "where": {"top": 0.6747, "base": "settings"}}, "typing": {}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "move": {"sheets": {}, "typing": {}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "organize": {"sheets": {}, "typing": {"name": {"layer": "base", "empty": "name-empty", "done": "card1-typed", "chars": 11, "lines": [{"x": 0.1236, "y": 0.3363, "w": 0.3188, "h": 0.0175}]}, "motive": {"layer": "base", "empty": "motive-empty", "done": "card2-typed", "chars": 25, "lines": [{"x": 0.1243, "y": 0.226, "w": 0.7479, "h": 0.0175}]}}, "tall": {"detail": {"h": 1.7524, "scroll": 0.7524, "match": 9.32}}, "dialogs": {}, "size": [720, 1460]}, "settings": {"sheets": {"week": {"top": 0.639, "base": "mid"}, "week-mon": {"top": 0.639, "base": "mid"}, "week-picked": {"top": 0.639, "base": "mid"}, "lock": {"top": 0.5462, "base": "mid-lock"}}, "typing": {}, "tall": {"scroll": {"h": 1.886, "scroll": 0.886, "fix": "scroll-fix", "end": "bottom"}}, "dialogs": {"time": {"base": "mid-days", "dim": 0.599}}, "size": [720, 1460]}, "start": {"sheets": {}, "typing": {}, "tall": {}, "dialogs": {"cam": {"base": "home-empty", "dim": 0.381}}, "size": [720, 1460]}, "subject": {"sheets": {"plus": {"top": 0.7188, "base": "home"}, "sheet": {"top": 0.3363, "base": "home"}, "sheet-seteuk": {"top": 0.2373, "base": "home"}, "sheet-chem": {"top": 0.2373, "base": "home"}, "picker": {"top": 0.0, "base": "seteuk-full"}, "search": {"top": 0.0, "base": "seteuk-full"}, "plus-menu": {"top": 0.7195, "base": "subj-all"}, "preset": {"top": 0.1973, "base": "subj-all"}, "picker2": {"top": 0.0, "base": "subjects"}, "science": {"top": 0.0, "base": "subjects"}, "science-checked": {"top": 0.0, "base": "subjects"}, "search-empty": {"top": 0.0, "base": "seteuk-full"}}, "typing": {"search": {"layer": "sheet", "empty": "search-empty", "done": "search", "chars": 2, "lines": [{"x": 0.1521, "y": 0.1315, "w": 0.0688, "h": 0.0271}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}, "trophy": {"sheets": {"pick": {"top": 0.7164, "base": "tab"}, "finish": {"top": 0.0, "base": "tab"}, "finish-memo": {"top": 0.0, "base": "tab"}, "pick-hall": {"top": 0.363, "base": "hall"}, "upload": {"top": 0.0, "base": "hall"}, "start-empty": {"top": 0.0, "base": "tab-new"}, "start": {"top": 0.0, "base": "tab-new"}, "menu": {"top": 0.5726, "base": "tab-new"}, "memo-empty": {"top": 0.0, "base": "tab"}, "name-empty": {"top": 0.0, "base": "tab-new"}}, "typing": {"memo": {"layer": "sheet", "empty": "memo-empty", "done": "finish-memo", "chars": 5, "lines": [{"x": 0.4042, "y": 0.8568, "w": 0.1507, "h": 0.0168}]}, "name": {"layer": "sheet", "empty": "name-empty", "done": "start", "chars": 7, "lines": [{"x": 0.291, "y": 0.626, "w": 0.2153, "h": 0.0271}]}}, "tall": {}, "dialogs": {}, "size": [720, 1460]}};
   // 누를 곳: 캡처를 폭 923으로 줄여 본 자리(왼쪽 위·오른쪽 아래)를 화면 비율로 (원본 1440×3120, 위 140줄 잘라 냄)
   const D = (x0, y0, x1, y1, o) => Object.assign({ x: x0 / 923, y: (y0 * 1.5601 - 140) / 2920, w: (x1 - x0) / 923, h: ((y1 - y0) * 1.5601) / 2920, r: 0.02 }, o || {});
 
@@ -295,40 +295,46 @@ body { margin: 0; }
   const CHAPTERS = {
     start: {
       box: {
-        newStart: D(45, 1610, 878, 1725, { r: .026 }),
-        yearCards: D(45, 408, 878, 978, { r: .03 }),
-        y2025: D(46, 558, 877, 681, { r: .026 }),
-        startBtn: D(45, 1808, 878, 1922, { r: .026 }),
-        plus: D(411, 1845, 511, 1945, { pill: true }),
-        camAllow: D(40, 1565, 883, 1660, { r: .02 }),
-        notifyYes: D(99, 1077, 824, 1183, { r: .026 }),
-        permAllow: D(40, 1678, 883, 1772, { r: .02 }),
-        yearRow: D(45, 828, 878, 944, { r: .01 }),
-        changeBtn: D(45, 1808, 878, 1922, { r: .026 }),
+        newStart: D(45, 1609, 877, 1725, { r: .026 }),
+        yearCards: D(45, 737, 877, 1182, { r: .03 }),
+        y2025: D(45, 894, 877, 1025, { r: .026 }),
+        startBtn: D(45, 1807, 877, 1922, { r: .026 }),
+        heroBtn: D(85, 767, 620, 865, { r: .024 }),
+        plus: D(399, 1801, 523, 1925, { pill: true }),
+        camAllow: D(31, 1576, 893, 1654, { r: .02 }),
+        makeBtn: D(99, 1151, 824, 1258, { r: .026 }),
+        laterBtn: D(99, 1273, 824, 1369, { r: .026 }),
+        notifyYes: D(99, 1111, 824, 1217, { r: .026 }),
+        permAllow: D(31, 1677, 893, 1778, { r: .02 }),
+        yearRow: D(45, 1564, 877, 1679, { r: .016 }),
+        yearCardsSet: D(45, 855, 877, 1300, { r: .03 }),
+        changeBtn: D(45, 1807, 877, 1922, { r: .026 }),
       },
       steps: [
         { at: { base: 'start' }, cap: '[새로 시작]을 눌러요', sub: '폰을 바꿨다면 [백업에서 복원]을 눌러요', act: [['tap', 'newStart']] },
         { at: { base: 'year' }, cap: '입학한 해를 골라요', sub: '오른쪽에 지금 몇 학년인지 나와요', act: [['spot', 'yearCards'], ['tap', 'y2025'], ['show', 'year-picked'], ['wait', 300], ['unspot']] },
         { at: { base: 'year-picked' }, cap: '[시작하기]를 눌러요', sub: '기록마다 학년·학기가 알아서 붙어요', act: [['tap', 'startBtn']] },
-        { at: { base: 'home-empty' }, cap: '준비 끝! 이제 ＋로 찍어요', sub: '찍는 법은 바로 다음 장에 있어요', act: [['ring', 'plus'], ['wait', 1200]] },
-        { more: true, at: { base: 'home-empty', dialog: 'cam' }, cap: '처음 찍을 때 카메라를 허락해요', sub: '＋ → [카메라]를 누르면 폰이 물어봐요', act: [['tap', 'camAllow']] },
-        { more: true, at: { base: 'home-one', dialog: 'notify' }, cap: '첫 캡처 뒤에 알림을 물어요', sub: '쌓였을 때와 학기말에만 알려요', act: [['tap', 'notifyYes']] },
-        { more: true, at: { base: 'home-one', dialog: 'notify-perm' }, cap: '폰이 한 번 더 물으면 [허용]', sub: '알림은 설정에서 언제든 끌 수 있어요', act: [['tap', 'permAllow']] },
-        { more: true, at: { base: 'settings-bottom' }, cap: '입학 연도는 [설정]에서 바꿔요', sub: '설정 아래쪽 [입학 연도]를 눌러요', act: [['tap', 'yearRow']] },
-        { more: true, at: { base: 'year-settings', via: 'push' }, cap: '다시 골라 [바꾸기]를 눌러요', sub: '학년·학기를 다시 계산할지 물어봐요', act: [['ring', 'yearCards'], ['wait', 800], ['ring', 'changeBtn'], ['wait', 1000]] },
+        { at: { base: 'home-empty' }, cap: '준비 끝! 이제 찍어 봐요', sub: '[＋ 첫 기록 남기기]나 아래 ＋를 눌러요. 찍는 법은 다음 장에 있어요', act: [['ring', 'heroBtn'], ['wait', 900], ['ring', 'plus'], ['wait', 1200]] },
+        { more: true, at: { base: 'home-empty', dialog: 'cam' }, cap: '처음 찍을 때 카메라를 허락해요', sub: '[앱 사용 중에만 허용]을 누르면 돼요', act: [['tap', 'camAllow']] },
+        { more: true, at: { base: 'first' }, cap: '첫 기록을 남기면 축하해 줘요', sub: '바로 [활동 만들기]를 해도 되고, [나중에] 정리해도 돼요', act: [['ring', 'makeBtn'], ['wait', 900], ['ring', 'laterBtn'], ['wait', 1000]] },
+        { more: true, at: { base: 'notify' }, cap: '알림을 받을지 물어요', sub: '캡처가 쌓였을 때와 학기말에만 알려요', act: [['tap', 'notifyYes']] },
+        { more: true, at: { base: 'notify-perm' }, cap: '폰이 한 번 더 물으면 [허용]', sub: '알림은 설정에서 언제든 끌 수 있어요', act: [['tap', 'permAllow']] },
+        { more: true, at: { base: 'settings' }, cap: '입학 연도는 [설정]에서 바꿔요', sub: '설정 아래쪽 [입학 연도]를 눌러요', act: [['tap', 'yearRow']] },
+        { more: true, at: { base: 'year-settings', via: 'push' }, cap: '다른 해를 고르고 [바꾸기]', sub: '이미 있는 기록의 학년·학기를 다시 계산할지 물어봐요', act: [['ring', 'yearCardsSet'], ['wait', 800], ['ring', 'changeBtn'], ['wait', 1000]] },
       ],
     },
     capture: {
       box: {
-        plus: { x: .4451, y: .9377, w: .1083, h: .0534, pill: true },
-        camera: { x: .0389, y: .8551, w: .2903, h: .1240, r: .026 },
-        club: { x: .1854, y: .6377, w: .1479, h: .0414, pill: true },
-        memo: { x: .0486, y: .7791, w: .9028, h: .0562, r: .02 },
-        save: { x: .0486, y: .8603, w: .9028, h: .0616, r: .026 },
-        inbox: { x: .2167, y: .9377, w: .1681, h: .0534, r: .03 },
-        firstCapture: { x: .0486, y: .1342, w: .2896, h: .1428, r: .03 },
-        addExist: { x: .3576, y: .9377, w: .2813, h: .0322, r: .015 },
-        enzyme: { x: .0486, y: .5318, w: .9028, h: .0534, r: .02 },
+        plus: D(396, 1797, 528, 1929, { pill: true }),
+        camera: D(40, 1660, 237, 1924, { r: .03 }),
+        club: D(215, 1289, 393, 1368, { pill: true }),
+        memo: D(47, 1554, 877, 1657, { r: .02 }),
+        memoGroup: D(45, 1500, 877, 1657, { r: .02 }),
+        save: D(45, 1705, 877, 1820, { r: .026 }),
+        inbox: D(221, 1832, 334, 1949, { r: .03 }),
+        firstCapture: D(45, 418, 312, 726, { r: .03 }),
+        addExist: D(326, 1848, 598, 1902, { r: .015 }),
+        fractal: D(47, 1362, 877, 1510, { r: .02 }),
       },
       steps: [
         { at: { base: 'home' }, cap: '아래 가운데 ＋를 눌러요', sub: '활동이 끝난 그 자리에서 바로 찍어요', act: [['tap', 'plus']] },
@@ -338,122 +344,169 @@ body { margin: 0; }
         { at: { base: 'home', sheet: 'sheet-club' }, cap: '무엇을 했는지 한 줄 적어요', sub: '안 써도 돼요', act: [['tap', 'memo'], ['zoom', 'memo'], ['type', 'memo'], ['wait', 600], ['unzoom']] },
         { at: { base: 'home', sheet: 'sheet-memo' }, cap: '[저장]을 눌러요', sub: '학년·학기는 사진 날짜로 알아서 붙어요', act: [['spot', 'save'], ['tap', 'save'], ['unspot']] },
         { at: { base: 'home-after' }, cap: '[정리함]을 눌러 봐요', sub: '찍은 사진은 정리함에 모여요', act: [['tap', 'inbox']] },
-        { at: { base: 'inbox' }, cap: '여기 모였어요', sub: '몇 장 모이면 [정리하기]에서 활동으로 묶어요', act: [['ring', 'firstCapture'], ['wait', 1400]] },
-        { more: true, at: { base: 'inbox', sheet: 'memo-only' }, cap: '메모만 남길 때', sub: '＋ → [메모만]을 눌러요. 메모 한 줄은 꼭 써요', act: [['ring', 'memo'], ['wait', 1400]] },
-        { more: true, at: { base: 'inbox', sheet: 'sheet-memo' }, cap: '기존 활동에 넣을 때', sub: '저장 판에서 [기존 활동에 추가]를 눌러요', act: [['tap', 'addExist']] },
-        { more: true, at: { base: 'inbox', sheet: 'pick-act' }, cap: '넣을 활동을 골라요', sub: '정리함을 거치지 않고 그 활동에 바로 들어가요', act: [['tap', 'enzyme'], ['wait', 500]] },
+        { at: { base: 'inbox' }, cap: '여기 모였어요', sub: '몇 장 모이면 [고르기]로 골라 활동으로 묶어요', act: [['ring', 'firstCapture'], ['wait', 1400]] },
+        { more: true, at: { base: 'home', sheet: 'memo-only' }, cap: '메모만 남길 때', sub: '＋ → [메모만]을 눌러요. 메모 한 줄은 꼭 써요', act: [['ring', 'memoGroup'], ['wait', 1400]] },
+        { more: true, at: { base: 'home', sheet: 'sheet-memo' }, cap: '기존 활동에 넣을 때', sub: '저장 판에서 [기존 활동에 추가]를 눌러요', act: [['tap', 'addExist']] },
+        { more: true, at: { base: 'inbox', sheet: 'pick-act' }, cap: '넣을 활동을 골라요', sub: '정리함을 거치지 않고 그 활동에 바로 들어가요', act: [['tap', 'fractal'], ['wait', 500]] },
       ],
     },
     organize: {
       box: {
-        tile1: D(45, 341, 312, 608, { r: .03 }),
-        tile2: D(326, 305, 593, 572, { r: .03 }),
-        tile3: D(606, 305, 873, 572, { r: .03 }),
-        bind: D(45, 1684, 878, 1800, { r: .026 }),
-        nameField: D(82, 545, 842, 650),
-        motiveField: D(82, 633, 842, 1035),
-        keyField: D(82, 744, 842, 850),
-        next: D(609, 1851, 878, 1966, { r: .026 }),
-        skip: D(425, 1862, 588, 1958),
-        done: D(609, 1851, 878, 1966, { r: .026 }),
-        backInbox: D(45, 1814, 878, 1930, { r: .026 }),
-        newAct: D(688, 108, 878, 188, { pill: true }),
-        checkbox: D(72, 815, 498, 880, { r: .015 }),
-        fullView: D(38, 108, 178, 170, { r: .015 }),
-        oneByOne: D(38, 108, 148, 170, { r: .015 }),
+        pickBtn: D(536, 116, 660, 194, { pill: true }),
+        tile1: D(28, 407, 286, 671, { r: .03 }),
+        tile2: D(320, 407, 578, 671, { r: .03 }),
+        tile3: D(595, 407, 855, 671, { r: .03 }),
+        tile4: D(28, 727, 286, 989, { r: .03 }),
+        bind: D(45, 1684, 876, 1799, { r: .026 }),
+        nameField: D(82, 679, 841, 780),
+        volunteer: D(443, 876, 598, 959, { pill: true }),
+        next: D(609, 1850, 877, 1964, { r: .026 }),
+        motiveField: D(82, 695, 841, 1102),
+        motiveKb: D(82, 462, 841, 858),
+        nextKb: D(609, 1001, 877, 1118, { r: .026 }),
+        skip: D(435, 1863, 582, 1956),
+        keyField: D(82, 846, 841, 951),
+        done: D(609, 1850, 877, 1964, { r: .026 }),
+        backInbox: D(45, 1778, 877, 1893, { r: .026 }),
+        lookBtn: D(629, 446, 841, 506, { pill: true }),
+        lookField: D(141, 1723, 753, 1896, { r: .02 }),
+        lookClose: D(810, 94, 885, 179, { pill: true }),
+        fullView: D(35, 105, 175, 171, { r: .015 }),
+        oneByOne: D(35, 105, 151, 171, { r: .015 }),
+        newAct: D(689, 109, 877, 188, { pill: true }),
+        checkbox: D(82, 952, 565, 1031, { pill: true }),
       },
       steps: [
-        { at: { base: 'inbox3' }, cap: '캡처 하나를 길게 눌러요', sub: '같은 활동의 캡처를 골라 활동 하나로 묶어요', act: [['hold', 'tile1']] },
-        { at: { base: 'sel1' }, cap: '함께 묶을 캡처를 더 눌러요', sub: '사진도 메모도 같이 묶을 수 있어요', act: [['tap', 'tile2'], ['show', 'sel2'], ['wait', 250], ['tap', 'tile3'], ['show', 'sel3']] },
-        { at: { base: 'sel3' }, cap: '[새 활동으로 묶기]를 눌러요', sub: '고른 캡처가 활동 하나가 돼요', act: [['spot', 'bind'], ['tap', 'bind'], ['unspot']] },
-        { at: { base: 'card1' }, cap: '활동 이름을 적고 [다음]', sub: '영역은 캡처에서, 학년은 사진 날짜로 미리 채워져요', act: [['tap', 'nameField'], ['zoom', 'nameField'], ['type', 'name'], ['wait', 250], ['unzoom'], ['tap', 'next']] },
-        { at: { base: 'card2' }, cap: '질문에 답하고 [다음]', sub: '위에 묶은 사진을 보며 떠올려 봐요', act: [['tap', 'motiveField'], ['zoom', 'motiveField'], ['type', 'motive'], ['wait', 250], ['unzoom'], ['tap', 'next']] },
+        { at: { base: 'inbox' }, cap: '정리함에서 [고르기]를 눌러요', sub: '캡처를 길게 눌러도 고르기가 시작돼요', act: [['tap', 'pickBtn']] },
+        { at: { base: 'pick0' }, cap: '같은 활동의 캡처를 눌러 골라요', sub: '사진·메모·문서를 함께 묶을 수 있어요', act: [['tap', 'tile1'], ['show', 'pick1'], ['wait', 250], ['tap', 'tile2'], ['show', 'pick2'], ['wait', 250], ['tap', 'tile3'], ['show', 'pick3'], ['wait', 250], ['tap', 'tile4'], ['show', 'pick4']] },
+        { at: { base: 'pick4' }, cap: '[새 활동으로 묶기]를 눌러요', sub: '고른 캡처가 활동 하나가 돼요', act: [['spot', 'bind'], ['tap', 'bind'], ['unspot']] },
+        { at: { base: 'card1', via: 'up' }, cap: '활동 이름을 적어요', sub: '학년은 사진 날짜로 미리 채워져요', act: [['tap', 'nameField'], ['zoom', 'nameField'], ['type', 'name'], ['wait', 300], ['unzoom']] },
+        { at: { base: 'card1-typed' }, cap: '영역을 고르고 [다음]', sub: '고른 영역의 색으로 화면이 바뀌어요', act: [['tap', 'volunteer'], ['show', 'card1-area'], ['wait', 500], ['tap', 'next']] },
+        { at: { base: 'card2' }, cap: '질문에 답하고 [다음]', sub: '위에 묶은 캡처를 보며 떠올려 봐요', act: [['tap', 'motiveField'], ['show', 'card2-kb'], ['zoom', 'motiveKb'], ['type', 'motive'], ['wait', 300], ['unzoom'], ['tap', 'nextKb']] },
         { at: { base: 'card3' }, cap: '쓰기 어려운 질문은 [건너뛰기]', sub: '빈 칸은 나중에 활동에서 언제든 채워요', act: [['tap', 'skip']] },
         { at: { base: 'card7' }, cap: '키워드를 넣고 [완료]', sub: '단어를 쓰고 엔터를 누르면 칩이 돼요', act: [['tap', 'keyField'], ['zoom', 'keyField'], ['wait', 200], ['show', 'card7-chips'], ['wait', 600], ['unzoom'], ['tap', 'done']] },
         { at: { base: 'detail', scroll: 0 }, cap: '활동이 만들어졌어요', sub: '아래로 내려 [정리함으로 돌아가기]를 눌러요', act: [['wait', 400], ['scroll', 'detail'], ['tap', 'backInbox']] },
-        { at: { base: 'inbox-empty' }, cap: '정리함이 비었어요', sub: '묶은 캡처는 활동 안으로 들어갔어요', act: [['wait', 1000]] },
-        { more: true, at: { base: 'inbox-empty' }, cap: '사진 없이 바로 적을 때는 [새 활동]', sub: '정리함 오른쪽 위에 있어요', act: [['tap', 'newAct']] },
-        { more: true, at: { base: 'new-card' }, cap: '지난 생기부를 보며 적을 때는 체크해요', sub: '체크하면 학년을 직접 골라요', act: [['ring', 'checkbox'], ['wait', 1200]] },
+        { at: { base: 'inbox-empty' }, cap: '정리 완료!', sub: '묶은 캡처는 활동 안으로 들어갔어요', act: [['wait', 1000]] },
+        { more: true, at: { base: 'card2' }, cap: '사진을 크게 보며 적으려면 [보면서 적기]', sub: '질문 카드 오른쪽 위에 있어요', act: [['tap', 'lookBtn']] },
+        { more: true, at: { base: 'look', via: 'up' }, cap: '사진을 넘겨 보며 바로 답을 적어요', sub: '다 적으면 ✕로 카드에 돌아가요', act: [['tap', 'lookField'], ['show', 'look-kb'], ['wait', 900], ['ring', 'lookClose'], ['wait', 900]] },
         { more: true, at: { base: 'card2' }, cap: '질문을 한 화면에서 보려면 [전체 보기]', sub: '첫 카드를 채우면 위 왼쪽에서 눌러요', act: [['tap', 'fullView']] },
         { more: true, at: { base: 'full-view' }, cap: '모든 질문이 한 화면에 나와요', sub: '[한 장씩]을 누르면 다시 한 장씩 봐요', act: [['ring', 'oneByOne'], ['wait', 1200]] },
+        { more: true, at: { base: 'inbox-empty' }, cap: '사진 없이 바로 적을 때는 [새 활동]', sub: '정리함 오른쪽 위에 있어요', act: [['tap', 'newAct']] },
+        { more: true, at: { base: 'new-card', via: 'up' }, cap: '지난 생기부를 보며 적을 때는 체크해요', sub: '체크하면 학년을 직접 골라요', act: [['tap', 'checkbox'], ['show', 'new-card-checked'], ['wait', 1000]] },
       ],
     },
     browse: {
       box: {
-        chip2: D(332, 359, 465, 439, { pill: true }),
-        clubCard: D(475, 476, 878, 757, { r: .03 }),
-        act1: D(45, 624, 878, 848, { r: .026 }),
-        photo: { x: 0, y: 0, w: 1, h: 0.2876, r: 0 },
-        contentRow: D(45, 1270, 878, 1455, { r: .01 }),
-        plusContent: D(770, 1351, 842, 1422, { pill: true }),
-        answerField: D(82, 625, 842, 1026),
-        doneKb: D(609, 1003, 878, 1118, { r: .026 }),
-        filledRow: D(45, 1270, 878, 1437, { r: .01 }),
-        search: D(45, 225, 878, 322, { r: .02 }),
-        sedukCard: D(45, 1095, 448, 1377, { r: .03 }),
-        daesu: D(45, 508, 878, 632, { r: .026 }),
-        subjAct1: D(45, 624, 878, 848, { r: .026 }),
-        more: D(806, 90, 896, 180, { pill: true }),
-        menuItems: D(22, 1630, 901, 1936, { r: .02 }),
+        chip2: D(332, 549, 464, 628, { pill: true }),
+        volCard: D(47, 1060, 444, 1376, { r: .03 }),
+        act1: D(45, 857, 877, 1095, { r: .026 }),
+        roleRow: D(43, 1611, 877, 1700, { r: .01 }),
+        writeBtn: D(751, 1624, 877, 1689, { pill: true }),
+        answerField: D(82, 580, 841, 982, { r: .015 }),
+        answerKb: D(82, 512, 841, 898, { r: .015 }),
+        savedTag: D(299, 190, 411, 229, { pill: true }),
+        doneKb: D(609, 1003, 877, 1118, { r: .026 }),
+        filledRow: D(43, 1669, 877, 1818, { r: .02 }),
+        resultCard: D(45, 427, 877, 664, { r: .026 }),
+        noteLine: D(295, 687, 629, 730, { r: .01 }),
+        tagChips: D(45, 444, 869, 619, { r: .02 }),
+        subjChips: D(45, 744, 710, 920, { r: .02 }),
+        sedukCard: D(47, 1428, 444, 1748, { r: .03 }),
+        daesu: D(45, 908, 877, 1050, { r: .026 }),
+        subjAct1: D(45, 857, 877, 1095, { r: .026 }),
+        more: D(807, 103, 895, 192, { pill: true }),
+        menuItems: D(35, 1533, 889, 1894, { r: .02 }),
+        photoTop: { x: 0, y: 0, w: 1, h: 0.2777, r: 0 },
+        completeBadge: D(769, 995, 877, 1048, { pill: true }),
+        recentFirst: D(45, 543, 877, 780, { r: .026 }),
+        photoBtns: D(27, 1778, 895, 1911, { r: .03 }),
       },
       steps: [
-        { at: { base: 'home-all' }, cap: '학년 칩으로 골라 봐요', sub: '[2학년]을 누르면 그 학년 활동 수만 보여요', act: [['tap', 'chip2']] },
-        { at: { base: 'home-2' }, cap: '영역 카드를 눌러요', sub: '그 영역의 활동이 모여 있어요', act: [['tap', 'clubCard']] },
-        { at: { base: 'club-list', via: 'push' }, cap: '활동을 눌러 열어요', sub: '점은 질문에 얼마나 답했는지 보여 줘요', act: [['tap', 'act1']] },
-        { at: { base: 'detail1', via: 'push' }, cap: '사진은 옆으로 밀어 넘겨요', sub: '사진을 누르면 크게 볼 수 있어요', act: [['swipe', 'detail2']] },
-        { at: { base: 'detail2' }, cap: '빈 칸은 ＋로 언제든 채워요', sub: '그 질문 하나만 열려요', act: [['spot', 'contentRow'], ['tap', 'plusContent'], ['unspot']] },
-        { at: { base: 'card', via: 'up' }, cap: '답을 적고 [완료]', sub: '닫으면 적은 글이 저절로 저장돼요', act: [['tap', 'answerField'], ['show', 'kb-empty'], ['type', 'answer'], ['wait', 300], ['tap', 'doneKb']] },
-        { at: { base: 'detail-filled', via: 'down' }, cap: '채운 칸은 눌러서 바로 고쳐요', sub: '진행도 점도 하나 늘었어요', act: [['ring', 'filledRow'], ['wait', 900]] },
-        { at: { base: 'home-2', via: 'pop' }, cap: '검색창에 낱말을 쳐서 찾아요', sub: '활동명·키워드·태그·과목명으로 찾아요', act: [['tap', 'search'], ['type', 'search'], ['wait', 1200]] },
+        { at: { base: 'home-all' }, cap: '학년 칩으로 골라 봐요', sub: '[2학년]을 누르면 그 학년 활동만 세어 보여요', act: [['tap', 'chip2']] },
+        { at: { base: 'home-2' }, cap: '영역 카드를 눌러요', sub: '그 영역의 활동이 모여 있어요', act: [['tap', 'volCard']] },
+        { at: { base: 'vol-list', via: 'push' }, cap: '활동을 눌러 열어요', sub: '아래 막대는 이야기를 얼마나 채웠는지 보여 줘요', act: [['tap', 'act1']] },
+        { at: { base: 'detail', via: 'push' }, cap: '빈 칸은 [＋ 적기]로 언제든 채워요', sub: '그 질문 하나만 열려요', act: [['spot', 'roleRow'], ['tap', 'writeBtn'], ['unspot']] },
+        { at: { base: 'card-empty', via: 'up' }, cap: '답을 적어요', sub: '칸 위 한 줄이 무엇을 쓸지 귀띔해 줘요', act: [['tap', 'answerField'], ['show', 'card-kb'], ['zoom', 'answerKb'], ['type', 'answer'], ['wait', 400], ['unzoom']] },
+        { at: { base: 'card-typed' }, cap: '[완료]를 누르면 닫혀요', sub: '적는 동안 저절로 저장돼요', act: [['ring', 'savedTag'], ['wait', 700], ['tap', 'doneKb']] },
+        { at: { base: 'detail-filled', via: 'down' }, cap: '빈 칸이 채워졌어요', sub: '채운 칸을 누르면 바로 고칠 수 있어요', act: [['ring', 'filledRow'], ['wait', 1200]] },
+        { at: { base: 'search', via: 'push' }, cap: '홈 맨 위 돋보기를 누르고 낱말을 쳐요', sub: '활동명·키워드·태그·과목명·메모로 찾아요', act: [['wait', 400], ['type', 'search'], ['wait', 300], ['ring', 'resultCard'], ['wait', 900]] },
+        { at: { base: 'search-result' }, cap: '질문에 적은 글은 찾지 않아요', sub: '자주 찾을 낱말은 키워드나 태그로 넣어 둬요', act: [['ring', 'noteLine'], ['wait', 1400]] },
+        { more: true, at: { base: 'search' }, cap: '태그나 과목을 눌러 바로 찾아요', sub: '태그는 많이 쓴 것부터 나와요', act: [['ring', 'tagChips'], ['wait', 900], ['ring', 'subjChips'], ['wait', 900]] },
         { more: true, at: { base: 'home-2' }, cap: '세특은 과목부터 골라요', sub: '[세특] 카드를 누르면 학기별 과목이 나와요', act: [['tap', 'sedukCard']] },
-        { more: true, at: { base: 'subj-list', via: 'push' }, cap: '과목을 눌러 활동을 봐요', sub: '학기마다 과목이 나뉘어 있어요', act: [['tap', 'daesu']] },
-        { more: true, at: { base: 'subj-acts', via: 'push' }, cap: '활동을 열어 볼게요', sub: '과목 안에서도 학기별로 나뉘어 있어요', act: [['tap', 'subjAct1']] },
-        { more: true, at: { base: 'menu', via: 'push' }, cap: '[⋯]에서 고치고 지워요', sub: '활동 오른쪽 위에 있어요', act: [['ring', 'more'], ['wait', 700], ['ring', 'menuItems'], ['wait', 1200]] },
+        { more: true, at: { base: 'subj-list', via: 'push' }, cap: '과목을 눌러 활동을 봐요', sub: '아직 활동이 없는 과목은 빈 칸으로 보여요', act: [['tap', 'daesu']] },
+        { more: true, at: { base: 'subj-acts', via: 'push' }, cap: '활동을 열어 볼게요', sub: '이야기를 다 채운 활동에는 [완성]이 붙어요', act: [['tap', 'subjAct1']] },
+        { more: true, at: { base: 'subj-act', via: 'push' }, cap: '[⋯]에서 고치고 지워요', sub: '활동 오른쪽 위에 있어요', act: [['tap', 'more']] },
+        { more: true, at: { base: 'menu' }, cap: '[수정]·[추가]·[삭제]를 골라요', sub: '사진·메모·문서도 여기서 바로 넣어요', act: [['ring', 'menuItems'], ['wait', 1400]] },
+        { more: true, at: { base: 'club-act' }, cap: '사진이 있으면 맨 위에 크게 나와요', sub: '사진을 누르면 크게 볼 수 있어요', act: [['ring', 'completeBadge'], ['wait', 900], ['tap', 'photoTop']] },
+        { more: true, at: { base: 'photo-view' }, cap: '크게 보며 사진을 다듬어요', sub: '[정리함으로 빼기]는 사진을 정리함으로 돌려보내요', act: [['ring', 'photoBtns'], ['wait', 1400]] },
+        { more: true, at: { base: 'recent' }, cap: '최근에 손댄 활동은 [최근 활동]에', sub: '홈 [최근 기록] 오른쪽 [최근 활동 보기]를 눌러요', act: [['ring', 'recentFirst'], ['wait', 1400]] },
       ],
     },
     document: {
       box: {
-        sedukCard: D(45, 1095, 448, 1377, { r: .03 }),
-        daesu: D(45, 508, 878, 632, { r: .026 }),
-        subjAct1: D(45, 624, 878, 848, { r: .026 }),
-        more: D(806, 90, 896, 180, { pill: true }),
-        addRow: D(22, 1735, 901, 1848, { r: .01 }),
-        docBtn: D(692, 1690, 887, 1922, { r: .026 }),
-        docRow: D(45, 1805, 878, 1930, { r: .026 }),
-        openShare: D(22, 1615, 901, 1848, { r: .01 }),
-        deleteRow: D(22, 1852, 901, 1960, { r: .01 }),
+        subjAct1: D(45, 857, 877, 1095),
+        more: D(807, 103, 895, 192, { pill: true }),
+        addRow: D(31, 1661, 893, 1747, { r: .01 }),
+        docBtn: D(686, 1659, 883, 1923, { r: .03 }),
+        docRow2: D(45, 1768, 878, 1894, { r: .026 }),
+        docRows: D(45, 1625, 878, 1894, { r: .026 }),
+        openShare: D(31, 1405, 893, 1619, { r: .01 }),
+        moveRow: D(31, 1661, 893, 1747, { r: .01 }),
+        deleteRow: D(31, 1805, 893, 1894, { r: .01 }),
+        dlgBtns: D(99, 1068, 824, 1286, { r: .03 }),
+        plusBtn: D(399, 1800, 524, 1925, { pill: true }),
+        seteukChip: D(643, 1564, 883, 1626, { pill: true }),
+        plusDoc: D(686, 1659, 883, 1923, { r: .03 }),
+        addMore: D(45, 898, 878, 995, { r: .026 }),
+        saveBtn: D(45, 1705, 878, 1821, { pill: true }),
+        chemCard: D(45, 417, 312, 685, { r: .05 }),
+        bigOpenShare: D(241, 1133, 681, 1231, { r: .05 }),
       },
       steps: [
-        { at: { base: 'home-2' }, cap: '모아보기에서 [세특]을 눌러요', sub: '문서를 넣을 활동을 찾아 열어요', act: [['tap', 'sedukCard']] },
-        { at: { base: 'subj-list', via: 'push' }, cap: '과목을 눌러요', sub: '세특은 과목 안에 활동이 있어요', act: [['tap', 'daesu']] },
-        { at: { base: 'subj-acts', via: 'push' }, cap: '문서를 넣을 활동을 눌러요', sub: '다른 영역은 영역 카드를 누르면 바로 활동이 나와요', act: [['tap', 'subjAct1']] },
-        { at: { base: 'top', via: 'push' }, cap: '오른쪽 위 [⋯]를 눌러요', sub: '문서는 활동에 바로 넣어요', act: [['tap', 'more']] },
-        { at: { base: 'top', sheet: 'menu' }, cap: '[사진·메모·문서 추가]를 눌러요', sub: '이 활동에 바로 넣는 곳이에요', act: [['tap', 'addRow']] },
-        { at: { base: 'top', sheet: 'add-menu' }, cap: '[문서]를 눌러요', sub: 'PDF·한글(hwpx)·워드(docx)·텍스트 파일을 넣어요', act: [['tap', 'docBtn']] },
-        { at: { base: 'top', dim: true }, cap: '넣을 파일을 골라요', sub: '폰이나 구글 드라이브에서 고르면 바로 들어가요', act: [['wait', 1200]] },
-        { at: { base: 'detail', scroll: 0 }, cap: '[첨부 문서]에 들어왔어요', sub: '아래로 내리면 메모 밑에 있어요', act: [['wait', 400], ['scroll', 'detail'], ['ring', 'docRow'], ['wait', 600], ['tap', 'docRow']] },
+        { at: { base: 'subj-acts' }, cap: '문서를 넣을 활동을 열어요', sub: '모아보기에서 영역이나 과목을 따라 들어가요', act: [['tap', 'subjAct1']] },
+        { at: { base: 'act-top', via: 'push' }, cap: '오른쪽 위 [⋯]를 눌러요', sub: '문서는 활동에 바로 넣을 수 있어요', act: [['tap', 'more']] },
+        { at: { base: 'act-top', sheet: 'menu' }, cap: '[사진·메모·문서 추가]를 눌러요', sub: '이 활동에 바로 들어가는 곳이에요', act: [['tap', 'addRow']] },
+        { at: { base: 'act-top', sheet: 'add-menu' }, cap: '[문서]를 눌러요', sub: 'PDF·워드(docx)·한글(hwpx)·텍스트 파일을 넣어요', act: [['tap', 'docBtn']] },
+        { at: { base: 'act-top', dim: true }, cap: '넣을 파일을 골라요', sub: '고르면 바로 활동에 들어가요', act: [['wait', 1200]] },
+        { at: { base: 'detail', scroll: 0 }, cap: '[첨부 문서]에 들어왔어요', sub: '활동 화면 맨 아래, 메모 밑에 있어요', act: [['wait', 400], ['scroll', 'detail'], ['ring', 'docRow2'], ['wait', 600], ['tap', 'docRow2']] },
         { at: { base: 'doc-list', sheet: 'doc-sheet' }, cap: '[열기]·[공유]로 꺼내 봐요', sub: '다른 앱으로 열거나 보낼 수 있어요', act: [['ring', 'openShare'], ['wait', 1400]] },
-        { more: true, at: { base: 'doc-list', sheet: 'doc-sheet' }, cap: '필요 없으면 [지우기]', sub: '지운 문서는 되돌릴 수 없어요', act: [['ring', 'deleteRow'], ['wait', 1200]] },
-        { more: true, at: { base: 'doc-list' }, cap: '한 활동에 10개, 한 파일은 20MB까지', sub: '한글(hwp)·워드(doc)는 PDF로 다시 저장해 넣어요', act: [['ring', 'docRow'], ['wait', 1400]] },
+        { more: true, at: { base: 'doc-list', sheet: 'doc-sheet' }, cap: '활동에서 빼려면 [정리함으로 빼기]', sub: '지우지 않고 정리함으로 돌아가요', act: [['ring', 'moveRow'], ['wait', 1400]] },
+        { more: true, at: { base: 'doc-list', sheet: 'doc-sheet' }, cap: '필요 없으면 [지우기]', sub: '한 번 더 물어봐요', act: [['tap', 'deleteRow']] },
+        { more: true, at: { base: 'doc-list', dialog: 'doc-delete' }, cap: '[지우기]를 한 번 더 눌러요', sub: '지운 문서는 되돌릴 수 없어요', act: [['ring', 'dlgBtns'], ['wait', 1400]] },
+        { more: true, at: { base: 'doc-list' }, cap: '한 활동에 10개, 한 파일은 20MB까지', sub: '한글(hwp)·워드(doc)는 PDF로 다시 저장해 넣어요', act: [['ring', 'docRows'], ['wait', 1400]] },
+        { more: true, at: { base: 'subj-all', via: 'pop' }, cap: '정리함에 먼저 넣어도 돼요', sub: '아래 가운데 ＋를 눌러요', act: [['tap', 'plusBtn']] },
+        { more: true, at: { base: 'subj-all', sheet: 'plus-menu' }, cap: '[문서]를 눌러요', sub: '과목 화면에서 열면 그 과목으로 남겨요', act: [['ring', 'seteukChip'], ['wait', 600], ['tap', 'plusDoc']] },
+        { more: true, at: { base: 'subj-all', sheet: 'doc-save' }, cap: '고른 문서를 보고 [저장]', sub: '[하나 더]로 10개까지 함께 넣어요', act: [['ring', 'addMore'], ['wait', 600], ['tap', 'saveBtn']] },
+        { more: true, at: { base: 'inbox' }, cap: '정리함에 종이 카드로 모였어요', sub: '사진처럼 활동으로 묶어 정리해요', act: [['tap', 'chemCard']] },
+        { more: true, at: { base: 'doc-big', via: 'up' }, cap: '누르면 크게 보며 [열기]·[공유]', sub: '[고치기]로 영역·메모를 바꿔요', act: [['ring', 'bigOpenShare'], ['wait', 1400]] },
       ],
     },
     subject: {
       box: {
-        plus: D(411, 1845, 511, 1945, { pill: true }),
-        camera: D(36, 1690, 304, 1922, { r: .026 }),
-        seteuk: D(575, 1283, 686, 1362, { pill: true }),
-        addSubj: D(368, 1377, 588, 1456, { r: .018 }),
-        searchField: D(45, 355, 878, 452, { r: .02 }),
-        chemRow: D(45, 566, 878, 686, { r: .01 }),
-        chemBtn: D(180, 1377, 300, 1456, { r: .018 }),
-        save: D(45, 1700, 878, 1815, { r: .026 }),
-        inboxTab: D(212, 1838, 342, 1950, { r: .03 }),
-        subjRow: D(45, 958, 878, 1076, { r: .01 }),
-        addSem: D(712, 415, 876, 472, { r: .015 }),
-        customRow: D(45, 1251, 878, 1359, { r: .02 }),
-        science: D(45, 812, 452, 928, { r: .026 }),
-        checked: D(45, 858, 878, 1292, { r: .015 }),
-        regBtn: D(45, 1808, 878, 1922, { r: .026 }),
+        plus: D(399, 1800, 524, 1925, { pill: true }),
+        camera: D(40, 1659, 238, 1923, { r: .026 }),
+        seteuk: D(45, 1383, 199, 1461, { pill: true }),
+        addSubj: D(342, 1383, 560, 1461, { r: .018 }),
+        searchField: D(47, 314, 877, 409, { r: .02 }),
+        chemRow: D(48, 512, 879, 638, { r: .01 }),
+        chemBtn: D(206, 1383, 326, 1461, { r: .018 }),
+        save: D(45, 1705, 878, 1821, { r: .026 }),
+        inboxTab: D(233, 1832, 322, 1949, { r: .03 }),
+        plusBtn: D(399, 1800, 524, 1925, { pill: true }),
+        seteukChip: D(643, 1564, 883, 1626, { pill: true }),
+        seteukP: D(45, 1091, 199, 1170, { pill: true }),
+        daesuP: D(266, 1193, 387, 1274, { r: .018 }),
+        settingsTab: D(784, 1832, 877, 1949, { r: .03 }),
+        subjRow: D(47, 590, 877, 714, { r: .01 }),
+        addSem: D(722, 450, 881, 491, { r: .015 }),
+        customRow: D(47, 1312, 877, 1421, { r: .02 }),
+        science: D(47, 807, 450, 939, { r: .026 }),
+        registered: D(47, 1025, 877, 1250, { r: .015 }),
+        bioCheck: D(793, 1289, 846, 1341, { pill: true }),
+        earthCheck: D(793, 1405, 846, 1458, { pill: true }),
+        checked: D(47, 1258, 877, 1483, { r: .015 }),
+        regBtn: D(36, 1821, 887, 1936, { r: .026 }),
+        newRows: D(47, 1227, 877, 1467, { r: .015 }),
       },
       steps: [
         { at: { base: 'home' }, cap: '＋를 눌러 찍어요', sub: '찍는 법은 [찍기] 장과 같아요', act: [['tap', 'plus']] },
@@ -461,30 +514,43 @@ body { margin: 0; }
         { at: { base: 'home', dim: true }, cap: '사진을 찍고 확인을 눌러요', sub: '수업 시간의 발표·실험·보고서를 그 자리에서', act: [['wait', 400], ['flash'], ['wait', 300]] },
         { at: { base: 'home', sheet: 'sheet' }, cap: '영역에서 [세특]을 눌러요', sub: '세특에는 과목이 함께 붙어요', act: [['tap', 'seteuk']] },
         { at: { base: 'home', sheet: 'sheet-seteuk', grow: true }, cap: '과목이 없으면 [＋ 과목 등록]', sub: '이번 학기에 등록한 과목이 버튼으로 나와요', act: [['spot', 'addSubj'], ['tap', 'addSubj'], ['unspot']] },
-        { at: { base: 'home', sheet: 'picker' }, cap: '과목 이름을 검색해요', sub: '교과 버튼을 눌러 찾아도 돼요', act: [['tap', 'searchField'], ['type', 'search'], ['wait', 700]] },
-        { at: { base: 'home', sheet: 'search' }, cap: '과목을 눌러요', sub: '고른 과목은 이번 학기 과목 버튼에 생겨요', act: [['tap', 'chemRow']] },
+        { at: { base: 'seteuk-full', sheet: 'picker' }, cap: '과목 이름을 검색해요', sub: '교과를 눌러 찾아도 돼요', act: [['tap', 'searchField'], ['type', 'search'], ['wait', 700]] },
+        { at: { base: 'seteuk-full', sheet: 'search' }, cap: '과목을 눌러요', sub: '고른 과목은 이번 학기 과목 버튼에 생겨요', act: [['tap', 'chemRow']] },
         { at: { base: 'home', sheet: 'sheet-chem' }, cap: '[화학]이 골라졌어요. [저장]', sub: '다음부터는 [화학] 버튼만 누르면 돼요', act: [['ring', 'chemBtn'], ['wait', 600], ['tap', 'save']] },
         { at: { base: 'home-after' }, cap: '정리함에 들어갔어요', sub: '정리할 때 영역과 과목이 미리 채워져요', act: [['ring', 'inboxTab'], ['wait', 1200]] },
-        { more: true, at: { base: 'settings' }, cap: '학기 초에 한꺼번에 등록해도 돼요', sub: '[설정] 아래쪽 [과목 관리]를 눌러요', act: [['tap', 'subjRow']] },
+        { more: true, at: { base: 'subj-all', via: 'push' }, cap: '과목 화면에서 찍어도 돼요', sub: '[세특] → 과목을 열고 아래 ＋를 눌러요', act: [['tap', 'plusBtn']] },
+        { more: true, at: { base: 'subj-all', sheet: 'plus-menu' }, cap: '[세특에 남겨요]가 붙어 있어요', sub: '[카메라]로 찍어요', act: [['ring', 'seteukChip'], ['wait', 600], ['tap', 'camera']] },
+        { more: true, at: { base: 'subj-all', dim: true }, cap: '사진을 찍고 확인을 눌러요', sub: '폰의 카메라 화면이 열려요', act: [['wait', 400], ['flash'], ['wait', 300]] },
+        { more: true, at: { base: 'subj-all', sheet: 'preset' }, cap: '[세특]과 [대수]가 이미 골라졌어요', sub: '[저장]만 누르면 돼요', act: [['ring', 'seteukP'], ['wait', 500], ['ring', 'daesuP'], ['wait', 600], ['tap', 'save']] },
+        { more: true, at: { base: 'home-after' }, cap: '학기 초에 한꺼번에 등록해도 돼요', sub: '[설정] 탭을 눌러요', act: [['tap', 'settingsTab']] },
+        { more: true, at: { base: 'settings-top' }, cap: '조금 내려 [과목 관리]를 눌러요', sub: '[분류 관리] 안에 있어요', act: [['wait', 600], ['show', 'settings'], ['ring', 'subjRow'], ['wait', 500], ['tap', 'subjRow']] },
         { more: true, at: { base: 'subjects', via: 'push' }, cap: '학기 옆 [＋ 과목 등록]을 눌러요', sub: '학기마다 듣는 과목을 등록해 둬요', act: [['tap', 'addSem']] },
-        { more: true, at: { base: 'subjects', sheet: 'picker' }, cap: '교과를 눌러 열어요', sub: '목록에 없는 과목은 맨 아래에서 직접 입력해요', act: [['ring', 'customRow'], ['wait', 600], ['tap', 'science']] },
-        { more: true, at: { base: 'subjects', sheet: 'science' }, cap: '여러 과목을 체크해 한 번에', sub: '아래 [2과목 등록]을 누르면 끝이에요', act: [['ring', 'checked'], ['wait', 700], ['tap', 'regBtn']] },
+        { more: true, at: { base: 'subjects', sheet: 'picker2' }, cap: '교과를 눌러 열어요', sub: '목록에 없는 과목은 맨 아래에서 직접 입력해요', act: [['ring', 'customRow'], ['wait', 600], ['tap', 'science']] },
+        { more: true, at: { base: 'subjects', sheet: 'science' }, cap: '듣는 과목을 체크해요', sub: '이미 등록한 과목은 [등록됨]으로 보여요', act: [['ring', 'registered'], ['wait', 900], ['tap', 'bioCheck'], ['tap', 'earthCheck'], ['sheet', 'science-checked']] },
+        { more: true, at: { base: 'subjects', sheet: 'science-checked' }, cap: '[2과목 등록]을 눌러요', sub: '여러 과목을 한 번에 등록해요', act: [['ring', 'checked'], ['wait', 700], ['tap', 'regBtn']] },
+        { more: true, at: { base: 'subjects-after' }, cap: '이번 학기 과목에 들어갔어요', sub: '줄 오른쪽 [⋯]에서 지울 수 있어요', act: [['ring', 'newRows'], ['wait', 1400]] },
       ],
     },
     trophy: {
       box: {
-        trophyTab: D(585, 1838, 708, 1950, { r: .03 }),
-        finishBtn: D(662, 689, 849, 769, { pill: true }),
-        camera: D(36, 1690, 450, 1922, { r: .026 }),
-        memo: D(288, 1655, 878, 1760, { r: .02 }),
-        upBtn: D(45, 1808, 878, 1922, { r: .026 }),
-        newTrophy: D(470, 618, 686, 988, { r: .03 }),
-        startLink: D(700, 545, 880, 595, { r: .015 }),
-        nameField: D(238, 1435, 878, 1541, { r: .02 }),
-        startGo: D(45, 1808, 878, 1922, { r: .026 }),
-        pauseRow: D(36, 1730, 887, 1848, { r: .015 }),
-        uploadLink: D(605, 118, 882, 178, { r: .015 }),
-        uploadName: D(288, 1143, 878, 1250, { r: .02 }),
+        trophyTab: D(598, 1844, 699, 1947, { r: .03 }),
+        finishBtn: D(601, 1109, 851, 1189, { pill: true }),
+        camera: D(40, 1658, 452, 1922, { r: .026 }),
+        memo: D(292, 1655, 877, 1762, { r: .02 }),
+        upBtn: D(45, 1806, 877, 1925, { r: .026 }),
+        newTrophy: D(584, 525, 804, 939, { r: .03 }),
+        trophyBook: D(590, 531, 798, 804, { r: .03 }),
+        uploadLink: D(554, 109, 879, 186, { pill: true }),
+        uploadName: D(292, 920, 877, 1025, { r: .02 }),
+        startLink: D(700, 936, 880, 981, { r: .015 }),
+        coverBox: D(45, 1184, 206, 1401, { r: .02 }),
+        nameField: D(240, 1232, 874, 1339, { r: .02 }),
+        startGo: D(46, 1807, 876, 1922, { r: .026 }),
+        newCard: D(47, 1042, 875, 1263, { r: .03 }),
+        pauseRow: D(28, 1647, 894, 1752, { r: .015 }),
+        pausedRow: D(47, 1319, 875, 1421, { r: .02 }),
+        resumeBtn: D(605, 424, 848, 498, { r: .02 }),
+        pfinishBtn: D(605, 516, 848, 594, { r: .02 }),
       },
       steps: [
         { at: { base: 'home' }, cap: '아래 [트로피]를 눌러요', sub: '다 푼 문제집이 트로피로 쌓여요', act: [['tap', 'trophyTab']] },
@@ -492,148 +558,163 @@ body { margin: 0; }
         { at: { base: 'tab', sheet: 'pick' }, cap: '[카메라]를 눌러요', sub: '찍어 둔 사진은 [갤러리]에서 골라요', act: [['tap', 'camera']] },
         { at: { base: 'tab', dim: true }, cap: '다 푼 문제집을 찍고 확인을 눌러요', sub: '폰의 카메라 화면이 열려요', act: [['wait', 400], ['flash'], ['wait', 300]] },
         { at: { base: 'tab', sheet: 'finish' }, cap: '나에게 한마디 남겨요', sub: '며칠 만에 완주했는지 앱이 세어 줘요', act: [['tap', 'memo'], ['zoom', 'memo'], ['type', 'memo'], ['wait', 500], ['unzoom']] },
-        { at: { base: 'tab', sheet: 'finish-memo' }, cap: '[진열장에 올리기]를 눌러요', sub: '완주일은 사진 찍은 날로 채워져요', act: [['tap', 'upBtn']] },
+        { at: { base: 'tab', sheet: 'finish-memo' }, cap: '[진열장에 올리기]를 눌러요', sub: '완주일은 사진 날짜로 채워져요', act: [['tap', 'upBtn']] },
         { at: { base: 'celebrate', via: 'push' }, cap: '명예의 전당에서 축하해요', sub: '몇 번째 트로피인지 알려 줘요', act: [['wait', 1800]] },
         { at: { base: 'hall' }, cap: '선반에 트로피가 놓였어요', sub: '학년별 선반에 완주한 순서대로 쌓여요', act: [['ring', 'newTrophy'], ['wait', 1200]] },
-        { more: true, at: { base: 'tab' }, cap: '풀기 시작할 때 [＋ 문제집 시작]', sub: '시작을 등록해 두면 며칠 만에 완주했는지 나와요', act: [['tap', 'startLink']] },
-        { more: true, at: { base: 'tab', sheet: 'start-empty' }, cap: '이름을 적고 [시작하기]', sub: '표지와 과목은 안 넣어도 돼요', act: [['tap', 'nameField'], ['zoom', 'nameField'], ['type', 'name'], ['wait', 400], ['unzoom'], ['tap', 'startGo']] },
-        { more: true, at: { base: 'tab-daesu', sheet: 'menu' }, cap: '잠깐 쉴 때는 [잠시 쉬기]', sub: '도전 중 카드를 누르면 나와요. 언제든 다시 도전해요', act: [['ring', 'pauseRow'], ['wait', 1200]] },
-        { more: true, at: { base: 'hall' }, cap: '결과만 올려도 돼요', sub: '시작을 안 했다면 명예의 전당 오른쪽 위를 눌러요', act: [['tap', 'uploadLink']] },
+        { more: true, at: { base: 'hall' }, cap: '트로피를 누르면 크게 봐요', sub: '완주 사진과 한마디가 함께 남아요', act: [['tap', 'trophyBook']] },
+        { more: true, at: { base: 'big', via: 'push' }, cap: '완주한 날과 걸린 날이 남아요', sub: '사진은 옆으로 넘겨 봐요', act: [['wait', 1800]] },
+        { more: true, at: { base: 'hall', via: 'pop' }, cap: '결과만 올려도 돼요', sub: '시작을 안 했다면 오른쪽 위 [＋ 다 푼 문제집 올리기]', act: [['tap', 'uploadLink']] },
         { more: true, at: { base: 'hall', sheet: 'pick-hall' }, cap: '사진부터 찍거나 골라요', sub: '다 푼 문제집 사진이 트로피가 돼요', act: [['tap', 'camera']] },
         { more: true, at: { base: 'hall', sheet: 'upload' }, cap: '이름을 적고 [진열장에 올리기]', sub: '문제집 이름만 꼭 적으면 돼요', act: [['ring', 'uploadName'], ['wait', 1200]] },
+        { more: true, at: { base: 'tab-new' }, cap: '새로 풀 때는 [＋ 문제집 시작]', sub: '시작을 등록해 두면 며칠 만에 완주했는지 나와요', act: [['tap', 'startLink']] },
+        { more: true, at: { base: 'tab-new', sheet: 'start-empty' }, cap: '이름을 적고 [시작하기]', sub: '표지 사진은 넣어도 되고, 이름만 적어도 표지를 만들어 줘요', act: [['tap', 'nameField'], ['zoom', 'nameField'], ['type', 'name'], ['wait', 400], ['unzoom'], ['ring', 'coverBox'], ['wait', 1100], ['tap', 'startGo']] },
+        { more: true, at: { base: 'tab-new' }, cap: '도전 중에 카드가 생겨요', sub: '카드를 누르면 메뉴가 나와요', act: [['ring', 'newCard'], ['wait', 900], ['tap', 'newCard']] },
+        { more: true, at: { base: 'tab-new', sheet: 'menu' }, cap: '잠깐 쉴 때는 [잠시 쉬기]', sub: '[고치기]로 이름·표지·과목을 바꿔요', act: [['ring', 'pauseRow'], ['wait', 1200]] },
+        { more: true, at: { base: 'tab-new' }, cap: '쉬는 문제집은 아래 줄에서 봐요', sub: '몇 권 쉬고 있는지 보여요', act: [['tap', 'pausedRow']] },
+        { more: true, at: { base: 'paused', via: 'push' }, cap: '[다시 도전]이나 [완주했어요]', sub: '언제든 다시 도전 중으로 돌아가요', act: [['ring', 'resumeBtn'], ['wait', 700], ['ring', 'pfinishBtn'], ['wait', 1000]] },
       ],
     },
     backup: {
       box: {
         settingsTab: D(770, 1845, 890, 1950, { r: .03 }),
-        driveRow: D(45, 605, 878, 728, { r: .01 }),
-        connectBtn: D(45, 1740, 878, 1856, { r: .026 }),
-        account3: D(84, 1098, 840, 1198, { r: .015 }),
-        continueBtn: D(476, 1347, 868, 1435, { pill: true }),
-        driveRowC: D(45, 605, 878, 722, { r: .01 }),
-        backupNow: D(45, 407, 878, 522, { r: .026 }),
-        backupCard: D(45, 220, 878, 375, { r: .03 }),
-        exportRow: D(45, 848, 878, 966, { r: .01 }),
-        exportOptions: D(20, 1735, 903, 1950, { r: .02 }),
-        pwRow: D(45, 966, 878, 1085, { r: .01 }),
-        pwWarn: D(45, 1110, 878, 1340, { r: .03 }),
+        driveRow: D(45, 840, 877, 968, { r: .01 }),
+        connectBtn: D(45, 1725, 877, 1835, { r: .026 }),
+        toast: D(45, 1697, 877, 1799, { r: .02 }),
+        backupNow: D(45, 603, 877, 706, { r: .026 }),
+        mobileGo: D(101, 1015, 821, 1119, { r: .026 }),
+        backupCard: D(45, 221, 877, 443, { r: .03 }),
+        driveRowA: D(45, 913, 877, 1033, { r: .01 }),
+        disconnect: D(37, 1807, 885, 1890, { r: .015 }),
+        exportRow: D(45, 1162, 877, 1291, { r: .01 }),
+        exportOptions: D(28, 1642, 894, 1900, { r: .02 }),
+        pwRow: D(45, 1291, 877, 1421, { r: .01 }),
+        pwField: D(81, 587, 842, 691, { r: .02 }),
+        pills: D(78, 700, 474, 760, { r: .02 }),
+        pwWarn: D(47, 1286, 877, 1514, { r: .03 }),
       },
       // 만드는 중·올리는 중 창의 도는 동그라미 (화면 비율. 캡처의 멈춘 동그라미는 지움, chapters/backup.json)
-      spinners: { making: { x: .5, y: .4274, d: .0803 }, uploading: { x: .5, y: .3952, d: .0803 } },
+      // 만드는 중 창은 요연님이 고른 대로 '사진 21 / 26' 창을 처음 백업 배경에 옮겨 붙임 (captures/backup/making.jpg, 2026-12-18)
+      spinners: { making: { x: .1506, y: .4357, d: .0578 }, uploading: { x: .1506, y: .4025, d: .0578 } },
+      // 창 안의 진행 숫자 (1440 원본에서 잰 값: 만드는 중 숫자 왼쪽 251·가운데 1544, 올리는 중 156·1446, 숫자 높이 36 → 글자 47px). 캡처 숫자는 지움
+      counts: { making: { x: .1743, cy: .4808, size: .0324, total: 26, rest: 21, ms: 2200 }, uploading: { x: .1083, cy: .4473, size: .0324, total: 2.2, start: 0, step: .1, dec: 1, unit: 'MB', rest: 0, ms: 2000 } },
       steps: [
-        { at: { base: 'home' }, cap: '아래 [설정]을 눌러요', sub: '백업은 설정에 모여 있어요', act: [['tap', 'settingsTab']] },
-        { at: { base: 'settings' }, cap: '[구글 드라이브]를 눌러요', sub: '연결하면 앱이 하루 한 번 알아서 백업해요', act: [['tap', 'driveRow']] },
-        { at: { base: 'settings', sheet: 'connect' }, cap: '[구글 드라이브 연결]을 눌러요', sub: '폰을 잃어버리거나 바꿔도 기록을 되살릴 수 있어요', act: [['spot', 'connectBtn'], ['tap', 'connectBtn'], ['unspot']] },
-        { at: { base: 'settings', dialog: 'account' }, cap: '백업할 구글 계정을 골라요', sub: '학교 계정보다 개인 계정을 권해요', act: [['tap', 'account3']] },
-        { at: { base: 'consent', via: 'up' }, cap: '[계속]을 눌러 허락해요', sub: '앱은 자기가 만든 백업 파일만 다뤄요', act: [['tap', 'continueBtn']] },
-        { at: { base: 'connected', via: 'down' }, cap: '연결됐어요', sub: '[지금 백업하기]로 바로 한 번 백업해 둘게요', act: [['ring', 'driveRowC'], ['wait', 700], ['tap', 'backupNow']] },
-        { at: { base: 'after', dialog: 'making' }, cap: '백업 파일을 만들어 드라이브에 올려요', sub: '앱을 닫지 말고 기다려 주세요', act: [['wait', 1000], ['dialog', 'uploading'], ['wait', 1300]] },
-        { at: { base: 'after' }, cap: '백업이 끝났어요', sub: '맨 위에서 마지막 백업 날짜를 확인해요', act: [['ring', 'backupCard'], ['wait', 1200]] },
-        { more: true, at: { base: 'after' }, cap: '파일로도 보관할 수 있어요', sub: '드라이브 없이 [파일로 내보내기]로 백업 파일을 만들어요', act: [['tap', 'exportRow']] },
+        { at: { base: 'home' }, cap: '아래 [설정]을 눌러요', sub: '백업은 설정 맨 위에 모여 있어요', act: [['tap', 'settingsTab']] },
+        { at: { base: 'settings' }, cap: '[구글 드라이브]를 눌러요', sub: '아직 백업이 없으면 맨 위에 주황 느낌표가 떠요', act: [['tap', 'driveRow']] },
+        { at: { base: 'settings', sheet: 'connect' }, cap: '[구글 드라이브 연결]을 눌러요', sub: '학교 계정보다 개인 구글 계정을 권해요', act: [['spot', 'connectBtn'], ['tap', 'connectBtn'], ['unspot']] },
+        { at: { base: 'settings', dim: true }, cap: '구글 창에서 계정을 고르고 허락해요', sub: '앱은 자기가 만든 백업 파일만 다뤄요', act: [['wait', 1800]] },
+        { at: { base: 'connected-toast' }, cap: '연결되면 첫 백업을 해요', sub: '모바일 데이터일 때는 와이파이에 연결되면 해요', act: [['ring', 'toast'], ['wait', 1300]] },
+        { at: { base: 'connected' }, cap: '[지금 백업하기]로 바로 백업해요', sub: '그다음부터는 하루 한 번 앱이 알아서 해요', act: [['tap', 'backupNow']] },
+        { at: { base: 'connected', dialog: 'mobile' }, cap: '[백업하기]를 눌러요', sub: '모바일 데이터일 때만 묻고, 와이파이에서는 묻지 않아요', act: [['tap', 'mobileGo']] },
+        { at: { base: 'connected', dialog: 'making' }, cap: '백업 파일을 만들어 드라이브에 올려요', sub: '사진이 많으면 시간이 걸려요. 앱을 닫지 말고 기다려 주세요', act: [['wait', 300], ['count'], ['wait', 500], ['dialog', 'uploading'], ['wait', 200], ['count'], ['wait', 600]] },
+        { at: { base: 'done-toast' }, cap: '백업이 끝났어요', sub: '맨 위가 초록으로 바뀌고 마지막 백업 시간이 보여요', act: [['wait', 1000], ['show', 'after'], ['ring', 'backupCard'], ['wait', 1200]] },
+        { more: true, at: { base: 'after' }, cap: '연결한 계정은 [구글 드라이브]에서 봐요', sub: '맨 위 알약에도 어디에 백업하는지 나와요', act: [['tap', 'driveRowA']] },
+        { more: true, at: { base: 'after', sheet: 'drive-sheet' }, cap: '어느 구글 계정에 백업하는지 보여요', sub: '[연결 끊기]를 해도 드라이브의 백업 파일은 그대로 남아요', act: [['ring', 'disconnect'], ['wait', 1200]] },
+        { more: true, at: { base: 'after' }, cap: '파일로도 보관할 수 있어요', sub: '[파일로 내보내기]로 백업 파일을 하나 만들어요', act: [['tap', 'exportRow']] },
         { more: true, at: { base: 'after', sheet: 'export' }, cap: '둘 곳을 골라요', sub: 'PC나 메일로도 옮겨 두면 더 안전해요', act: [['ring', 'exportOptions'], ['wait', 1200]] },
         { more: true, at: { base: 'after' }, cap: '암호로 잠글 수도 있어요', sub: '[백업 암호]를 정하면 다른 사람이 파일을 열어도 못 봐요', act: [['tap', 'pwRow']] },
-        { more: true, at: { base: 'password', via: 'push' }, cap: '암호와 힌트를 정해요', sub: '암호를 잊으면 복원이 어려워요. 힌트를 꼭 적어 두세요', act: [['ring', 'pwWarn'], ['wait', 1200]] },
+        { more: true, at: { base: 'password', via: 'push' }, cap: '8자 이상, 영어·숫자·기호를 섞어요', sub: '조건을 채우면 아래 알약이 초록으로 바뀌어요', act: [['tap', 'pwField'], ['zoom', 'pwField'], ['type', 'pw'], ['wait', 400], ['unzoom'], ['ring', 'pills'], ['wait', 900]] },
+        { more: true, at: { base: 'password-typed' }, cap: '한 번 더 적고 힌트도 남겨요', sub: '암호를 잊으면 복원이 어려워요. 힌트를 꼭 적어 두세요', act: [['ring', 'pwWarn'], ['wait', 1300]] },
       ],
     },
     move: {
       box: {
-        restoreBtn: D(45, 1750, 878, 1865, { r: .026 }),
-        pickBtn: D(45, 1808, 878, 1922, { r: .026 }),
-        menuBtn: D(25, 106, 100, 181, { pill: true }),
-        driveRow: D(18, 1215, 610, 1360, { r: .015 }),
-        myDrive: D(30, 722, 905, 880, { r: .015 }),
-        latest: D(30, 1052, 905, 1205, { r: .015 }),
-        summary: D(45, 337, 878, 721, { r: .03 }),
-        restoreGo: D(45, 1808, 878, 1922, { r: .026 }),
-        toHome: D(45, 1808, 878, 1922, { r: .026 }),
-        homeCards: D(45, 476, 878, 1377, { r: .03 }),
-        phoneFile: D(30, 722, 905, 882, { r: .015 }),
-        driveSet: D(45, 605, 878, 728, { r: .01 }),
+        restoreRow: D(45, 1422, 878, 1549, { r: .01 }),
+        pickBtn: D(45, 1807, 878, 1923, { r: .026 }),
+        menuBtn: D(29, 115, 96, 174, { pill: true }),
+        driveRows: D(0, 1357, 628, 1778, { r: .015 }),
+        latest: D(23, 1050, 908, 1207, { r: .015 }),
+        summary: D(45, 674, 878, 1081, { r: .03 }),
+        warnBox: D(45, 1110, 878, 1298, { r: .03 }),
+        restoreGo: D(45, 1700, 878, 1815, { r: .026 }),
+        doneNote: D(45, 955, 878, 1075, { r: .03 }),
+        toHome: D(45, 1807, 878, 1923, { r: .026 }),
+        homeCards: D(39, 1419, 887, 1756, { r: .03 }),
+        undoRow: D(45, 1553, 878, 1677, { r: .01 }),
+        driveSet: D(45, 912, 878, 1036, { r: .01 }),
       },
-      // 복원 중 화면의 진행 막대 (원본에서 잰 값: 막대 x 70~1369·y 1354~1381, 숫자 오른쪽 끝 1369·가운데 1443·글자 49px, 글꼴 여백만큼 맞춤, 사진 10장)
-      bars: { 'restoring-empty': { x: .0486, y: .4158, w: .9028, h: .0096, right: .9556, cy: .4479, size: .034, total: 10, rest: 3, ms: 2600 } },
+      // 복원 중 화면의 두 칸 막대 중 뒤 칸(미리보기 만드는 중)과 숫자 (원본에서 잰 값: 뒤 칸 x 600~1085·y 1057~1080, 숫자 오른쪽 끝 1083·가운데 1000·높이 32, 사진 20장)
+      bars: { 'restoring-empty': { x: .5046, y: .3904, w: .4079, h: .00996, right: .9125, cy: .3668, size: .035, total: 20, rest: 0, ms: 2400 } },
       steps: [
-        { at: { base: 'start' }, cap: '새 폰에서는 [백업에서 복원]', sub: '앱을 깔고 처음 켠 화면에서 눌러요', act: [['tap', 'restoreBtn']] },
+        { at: { base: 'settings' }, cap: '설정에서 [백업에서 복원]을 눌러요', sub: '새 폰이면 앱을 처음 켠 화면에 같은 버튼이 있어요', act: [['tap', 'restoreRow']] },
         { at: { base: 'guide', via: 'push' }, cap: '[백업 파일 고르기]를 눌러요', sub: '와이파이에서 하는 게 좋아요', act: [['tap', 'pickBtn']] },
-        { at: { base: 'picker' }, cap: '파일 창 왼쪽 위 ☰를 눌러요', sub: '폰마다 처음 열리는 곳이 달라요', act: [['tap', 'menuBtn']] },
-        { at: { base: 'menu' }, cap: '[Drive]를 눌러요', sub: '백업을 올린 구글 계정을 골라요', act: [['tap', 'driveRow']] },
-        { at: { base: 'drive-root' }, cap: '[내 드라이브]를 눌러요', sub: '그 안의 [스스로그 백업] 폴더를 열어요', act: [['tap', 'myDrive']] },
-        { at: { base: 'folder' }, cap: '가장 최근 파일을 골라요', sub: '파일 이름에 만든 날짜와 시각이 있어요', act: [['spot', 'latest'], ['tap', 'latest'], ['unspot']] },
-        { at: { base: 'confirm' }, cap: '날짜를 보고 [복원하기]', sub: '활동·사진 수도 맞는지 봐요', act: [['ring', 'summary'], ['wait', 700], ['tap', 'restoreGo']] },
+        { at: { base: 'picker-clean', via: 'up' }, cap: '파일 창이 열려요. 왼쪽 위 ☰를 눌러요', sub: '파일 창 모양은 폰마다 조금 달라요', act: [['tap', 'menuBtn']] },
+        { at: { base: 'menu-clean' }, cap: '드라이브에 올렸다면 [Drive]를 눌러요', sub: '백업한 구글 계정을 고르고 [스스로그 백업] 폴더를 열어요', act: [['ring', 'driveRows'], ['wait', 1300]] },
+        { at: { base: 'picker-clean' }, cap: '가장 최근 백업 파일을 골라요', sub: '파일 이름에 만든 날짜와 시각이 있어요', act: [['spot', 'latest'], ['tap', 'latest'], ['unspot']] },
+        { at: { base: 'confirm', via: 'down' }, cap: '날짜와 개수를 보고 [복원하기]', sub: '지금 이 폰의 기록은 이 백업으로 바뀌어요', act: [['ring', 'summary'], ['wait', 700], ['tap', 'restoreGo']] },
         { at: { base: 'restoring-empty' }, cap: '앱을 닫지 말고 기다려요', sub: '사진이 많으면 몇 분 걸릴 수 있어요', act: [['fill'], ['wait', 700]] },
-        { at: { base: 'done' }, cap: '복원했어요', sub: '[모아보기로]를 누르면 끝이에요', act: [['tap', 'toHome']] },
-        { at: { base: 'home' }, cap: '기록이 그대로 돌아왔어요', sub: '사진·트로피도 함께 돌아와요', act: [['ring', 'homeCards'], ['wait', 1200]] },
-        { more: true, at: { base: 'picker' }, cap: '폰에 둔 백업 파일로도 돼요', sub: '[파일로 내보내기]로 둔 곳에서 골라요', act: [['ring', 'phoneFile'], ['wait', 600], ['tap', 'phoneFile']] },
-        { more: true, at: { base: 'settings' }, cap: '드라이브도 다시 연결해요', sub: '새 폰에서도 [구글 드라이브]를 눌러요', act: [['tap', 'driveSet']] },
+        { at: { base: 'done' }, cap: '복원했어요', sub: '[홈으로]를 누르면 끝이에요', act: [['tap', 'toHome']] },
+        { at: { base: 'home', via: 'pop' }, cap: '기록이 그대로 돌아왔어요', sub: '사진·트로피도 함께 돌아와요', act: [['ring', 'homeCards'], ['wait', 1200]] },
+        { more: true, at: { base: 'confirm' }, cap: '바꾸기 전 기록은 30일 동안 남아요', sub: '복원하기 전에 이 안내를 한 번 더 보여 줘요', act: [['ring', 'warnBox'], ['wait', 1300]] },
+        { more: true, at: { base: 'done' }, cap: '잘못 골랐어도 괜찮아요', sub: '30일 안에 설정에서 되돌릴 수 있어요', act: [['ring', 'doneNote'], ['wait', 1300]] },
+        { more: true, at: { base: 'settings' }, cap: '[복원 전으로 되돌리기]를 눌러요', sub: '복원한 날부터 30일 동안만 보이는 줄이에요', act: [['tap', 'undoRow']] },
+        { more: true, at: { base: 'settings' }, cap: '새 폰에서는 드라이브도 다시 연결해요', sub: '그래야 자동 백업이 이어져요', act: [['tap', 'driveSet']] },
       ],
     },
     export: {
       box: {
-        settingsTab: D(770, 1845, 890, 1950, { r: .03 }),
-        exportRow: D(45, 1213, 878, 1335, { r: .01 }),
-        gradeRows: D(25, 1340, 898, 1770, { r: .02 }),
-        grade2: D(25, 1520, 898, 1640, { r: .01 }),
-        saveRow: D(20, 1730, 903, 1845, { r: .01 }),
-        toast: D(45, 1697, 878, 1805, { r: .03 }),
-        tabs: D(150, 1832, 742, 1918, { r: .02 }),
-        allExcel: D(25, 1788, 898, 1955, { r: .01 }),
-        checkBox: D(36, 1238, 430, 1300, { r: .015 }),
-        grade1: D(25, 1395, 898, 1515, { r: .01 }),
+        settingsTab: D(772, 1841, 889, 1945, { r: .03 }),
+        exportRow: D(45, 904, 877, 1031, { r: .01 }),
+        gradeRows: D(31, 1300, 893, 1685, { r: .02 }),
+        grade2: D(31, 1442, 893, 1545, { r: .01 }),
+        saveRow: D(31, 1657, 893, 1770, { r: .01 }),
+        saveBtn: D(695, 1854, 891, 1935, { pill: true }),
+        toast: D(45, 1698, 877, 1803, { r: .03 }),
+        tabs: D(134, 1832, 730, 1919, { r: .02 }),
+        allExcel: D(31, 1805, 893, 1914, { r: .01 }),
+        checkBox: D(47, 1118, 495, 1196, { pill: true }),
       },
-      // 만드는 중 창의 도는 동그라미 (화면 비율. 캡처의 멈춘 동그라미는 지움, chapters/export.json)
-      spinners: { making: { x: .5, y: .4274, d: .0803 } },
-      // 만드는 중 창의 진행 숫자 (원본에서 잰 값: 숫자 왼쪽 끝 768·가운데 줄 1661·숫자 높이 37 → 글자 48px, 사진·문서 5개)
-      counts: { making: { x: .5333, cy: .5209, size: .0331, total: 5, rest: 3, ms: 2000 } },
       steps: [
         { at: { base: 'home' }, cap: '아래 [설정]을 눌러요', sub: '꺼내기는 설정에 있어요', act: [['tap', 'settingsTab']] },
         { at: { base: 'settings' }, cap: '[기록 꺼내기]를 눌러요', sub: '엑셀과 사진·문서를 앱 밖으로 꺼내요', act: [['tap', 'exportRow']] },
         { at: { base: 'settings', sheet: 'sheet' }, cap: '꺼낼 학년을 골라요', sub: '학년마다 엑셀과 사진·문서가 압축 파일 하나로 나와요', act: [['spot', 'gradeRows'], ['wait', 500], ['tap', 'grade2'], ['unspot']] },
-        { at: { base: 'settings', sheet: 'where' }, cap: '[폰에 저장]을 눌러요', sub: '폰의 저장 창이 열리면 다운로드 폴더처럼 둘 곳을 골라요', act: [['tap', 'saveRow']] },
-        { at: { base: 'settings', dialog: 'making' }, cap: '기록을 모아 파일을 만들어요', sub: '사진이 많으면 시간이 걸려요', act: [['wait', 300], ['count'], ['wait', 700]] },
-        { at: { base: 'saved' }, cap: '저장했어요', sub: '압축을 풀면 엑셀과 영역·활동 이름 폴더가 나와요', act: [['ring', 'toast'], ['wait', 1200]] },
+        { at: { base: 'settings', sheet: 'where' }, cap: '[폰에 저장]을 눌러요', sub: '메일이나 드라이브로 바로 보내려면 [다른 앱으로 보내기]', act: [['tap', 'saveRow']] },
+        { at: { base: 'savewin-named', via: 'up' }, cap: '둘 곳을 고르고 [저장]을 눌러요', sub: '다운로드 폴더처럼 찾기 쉬운 곳이 좋아요. 창 모양은 폰마다 조금 달라요', act: [['wait', 400], ['tap', 'saveBtn']] },
+        { at: { base: 'saved', via: 'down' }, cap: '저장했어요', sub: '압축을 풀면 엑셀과 영역·활동 이름 폴더가 나와요', act: [['ring', 'toast'], ['wait', 1200]] },
         { at: { base: 'excel', via: 'up' }, cap: '엑셀을 열면 이렇게 보여요', sub: '영역마다 시트 하나, 활동마다 한 줄이에요', act: [['wait', 500], ['ring', 'tabs'], ['wait', 1200]] },
         { more: true, at: { base: 'settings', sheet: 'sheet' }, cap: '글만 엑셀 하나로도 꺼내요', sub: '[전체 기록 엑셀]은 모든 학년이 한 파일에, 사진은 빠져요', act: [['ring', 'allExcel'], ['wait', 1200]] },
-        { more: true, at: { base: 'settings', sheet: 'sheet' }, cap: '생기부에 들어간 활동만 고를 수도 있어요', sub: '맨 위 체크 칸을 켜요', act: [['tap', 'checkBox']] },
-        { more: true, at: { base: 'settings', sheet: 'sheet-check', grow: true }, cap: '체크하면 수가 바뀌어요', sub: '생기부에 들어갔다고 표시한 활동만 꺼내요', act: [['ring', 'grade1'], ['wait', 1200]] },
+        { more: true, at: { base: 'settings', sheet: 'sheet' }, cap: '생기부에 들어간 활동만 고를 수도 있어요', sub: '맨 위 칸을 체크하면 생기부에 넣었다고 표시한 활동만 꺼내요', act: [['tap', 'checkBox']] },
       ],
     },
     settings: {
       box: {
-        settingsTab: D(770, 1845, 890, 1950, { r: .03 }),
-        weekRow: D(45, 752, 878, 872, { r: .01 }),
-        mon: D(45, 1632, 143, 1732, { pill: true }),
-        thu: D(412, 1632, 510, 1732, { pill: true }),
-        saveBtn: D(45, 1848, 878, 1963, { r: .026 }),
-        timeRow: D(45, 990, 878, 1108, { r: .01 }),
-        okBtn: D(640, 1225, 735, 1295, { r: .015 }),
-        lockRow: D(45, 1385, 878, 1502, { r: .026 }),
-        lockOptions: D(45, 1330, 878, 1923, { r: .03 }),
-        opt2: D(45, 1522, 878, 1690, { r: .03 }),
-        galleryRow: D(45, 1188, 878, 1305, { r: .026 }),
-        tagRow: D(45, 880, 878, 997, { r: .01 }),
-        tagList: D(45, 417, 878, 772, { r: .03 }),
-        infoGroup: D(45, 1078, 878, 1670, { r: .03 }),
+        settingsTab: D(772, 1841, 889, 1945, { r: .03 }),
+        notifyOff: D(45, 477, 877, 602, { r: .02 }),
+        weekRow: D(45, 731, 877, 858, { r: .01 }),
+        mon: D(45, 1598, 143, 1695, { pill: true }),
+        thu: D(412, 1598, 510, 1695, { pill: true }),
+        saveBtn: D(45, 1807, 877, 1924, { r: .026 }),
+        weekDays: D(45, 604, 877, 730, { r: .01 }),
+        timeRow: D(45, 859, 877, 984, { r: .01 }),
+        okBtn: D(644, 1230, 726, 1289, { r: .015 }),
+        lockRow: D(45, 1327, 877, 1452, { r: .026 }),
+        lockOptions: D(45, 1386, 877, 1924, { r: .03 }),
+        opt2: D(45, 1558, 877, 1706, { r: .03 }),
+        galleryRow: D(45, 1095, 877, 1219, { r: .026 }),
+        tagRow: D(45, 262, 877, 386, { r: .01 }),
+        tagList: D(45, 444, 877, 1155, { r: .03 }),
+        helpRows: D(45, 687, 877, 939, { r: .01 }),
       },
       steps: [
         { at: { base: 'home' }, cap: '아래 [설정]을 눌러요', sub: '알림과 잠금도 설정에서 바꿔요', act: [['tap', 'settingsTab']] },
         { at: { base: 'top' }, cap: '설정을 아래로 내려요', sub: '백업·복원 아래에 알림·사진·보안이 있어요', act: [['wait', 700], ['show', 'mid'], ['wait', 600]] },
-        { at: { base: 'mid' }, cap: '[요일 알림]을 눌러요', sub: '정리 알림은 쌓였을 때와 학기말에만 와요', act: [['tap', 'weekRow']] },
+        { at: { base: 'mid' }, cap: '[요일 알림]을 눌러요', sub: '정리 알림은 캡처가 쌓였을 때와 학기말에 와요', act: [['tap', 'weekRow']] },
         { at: { base: 'mid', sheet: 'week' }, cap: '알림 받을 요일을 고르고 [저장]', sub: '고른 요일에, 정리할 캡처가 있을 때만 알려요', act: [['tap', 'mon'], ['sheet', 'week-mon'], ['tap', 'thu'], ['sheet', 'week-picked'], ['wait', 400], ['tap', 'saveBtn']] },
-        { at: { base: 'mid-days' }, cap: '[알림 시각]도 바꿀 수 있어요', sub: '요일 알림 줄에는 고른 요일이 보여요', act: [['ring', 'weekRow'], ['wait', 700], ['tap', 'timeRow']] },
-        { at: { base: 'mid-days', dialog: 'time' }, cap: '시각을 정하고 [확인]', sub: '폰의 시계 창이 열려요', act: [['wait', 600], ['tap', 'okBtn']] },
+        { at: { base: 'mid-days', via: 'down' }, cap: '[알림 시각]도 바꿀 수 있어요', sub: '요일 알림 줄에는 고른 요일이 보여요', act: [['ring', 'weekDays'], ['wait', 700], ['tap', 'timeRow']] },
+        { at: { base: 'mid-days', dialog: 'time' }, cap: '시각을 정하고 [확인]', sub: '폰의 시계 창이 열려요. 창 모양은 폰마다 조금 달라요', act: [['wait', 600], ['tap', 'okBtn']] },
         { at: { base: 'mid-days' }, cap: '[앱 잠금]을 눌러요', sub: '다른 사람이 내 기록을 못 보게 잠가요', act: [['tap', 'lockRow']] },
-        { at: { base: 'mid-days', sheet: 'lock' }, cap: '언제 잠글지 골라요', sub: '지문·얼굴·폰 비밀번호로 풀어요. 따로 외울 암호는 없어요', act: [['ring', 'lockOptions'], ['wait', 900], ['tap', 'opt2']] },
+        { at: { base: 'mid-lock', sheet: 'lock' }, cap: '언제 잠글지 골라요', sub: '지문·얼굴·폰 비밀번호로 풀어요. 따로 외울 암호는 없어요', act: [['ring', 'lockOptions'], ['wait', 900], ['tap', 'opt2']] },
+        { more: true, at: { base: 'mid' }, cap: '알림이 안 오면 [켜기]를 눌러요', sub: '폰 설정에서 이 앱의 알림을 켜고 돌아오면 돼요', act: [['ring', 'notifyOff'], ['wait', 1200]] },
         { more: true, at: { base: 'mid-days' }, cap: '찍은 사진을 갤러리에도 남겨요', sub: '[카메라 사진 갤러리에도 저장]을 끄면 앱에만 남아요', act: [['ring', 'galleryRow'], ['wait', 1200]] },
-        { more: true, at: { base: 'bottom' }, cap: '태그는 [태그 관리]에서', sub: '설정 아래쪽 분류 관리에 있어요', act: [['tap', 'tagRow']] },
-        { more: true, at: { base: 'tags', via: 'push' }, cap: '태그를 눌러 이름을 바꾸거나 지워요', sub: '태그는 활동에 붙일 때 만들어져요', act: [['ring', 'tagList'], ['wait', 1200]] },
-        { more: true, at: { base: 'bottom' }, cap: '궁금한 점은 [문의하기]', sub: '메일 앱이 열려요. 앱 버전도 여기서 봐요', act: [['ring', 'infoGroup'], ['wait', 1200]] },
+        { more: true, at: { base: 'mid-days' }, cap: '태그는 [태그 관리]에서', sub: '설정 아래쪽 분류 관리에 있어요', act: [['wait', 300], ['scroll', 'scroll'], ['tap', 'tagRow']] },
+        { more: true, at: { base: 'tags', via: 'push' }, cap: '태그를 눌러 이름을 바꾸거나 지워요', sub: '이미 있는 태그 이름으로 바꾸면 두 태그가 합쳐져요', act: [['ring', 'tagList'], ['wait', 1200]] },
+        { more: true, at: { base: 'bottom', via: 'pop' }, cap: '막히면 [사용법], 그래도 안 되면 [문의하기]', sub: '[문의하기]를 누르면 메일 앱이 열려요', act: [['ring', 'helpRows'], ['wait', 1200]] },
       ],
     },
   };
 
   const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ABORT = new Error('abort');
-  const DIM = 0.4; // 앱의 판 뒤 어둡게 (캡처에서 잰 값: 원래 화면 × 0.6)
+  const DIM = 0.42; // 앱의 판 뒤 덮개 (2026-12 새 틀: 남색 rgba(14,12,40,0.42))
   const FINGER = '<g fill="#18181B" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"><rect x="11" y="2" width="9" height="27" rx="4.5"/><rect x="18.6" y="13.5" width="8" height="15" rx="4"/><rect x="25.2" y="16.2" width="7.4" height="13.5" rx="3.7"/><rect x="31.2" y="19.4" width="6.4" height="12" rx="3.2"/><rect x="11" y="21" width="26.6" height="21.5" rx="9"/><rect x="3.4" y="21.5" width="9" height="15.5" rx="4.5" transform="rotate(-32 7.9 29.2)"/></g><g fill="#FFFFFF"><rect x="11" y="2" width="9" height="27" rx="4.5"/><rect x="18.6" y="13.5" width="8" height="15" rx="4"/><rect x="25.2" y="16.2" width="7.4" height="13.5" rx="3.7"/><rect x="31.2" y="19.4" width="6.4" height="12" rx="3.2"/><rect x="11" y="21" width="26.6" height="21.5" rx="9"/><rect x="3.4" y="21.5" width="9" height="15.5" rx="4.5" transform="rotate(-32 7.9 29.2)"/></g><g fill="none" stroke="#D4D4D8" stroke-width="1" stroke-linecap="round"><path d="M18.6 22.5v4"/><path d="M25.2 23.5v4"/><path d="M31.2 25v4"/></g>';
   const ICON = {
     play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>',
@@ -646,7 +727,7 @@ body { margin: 0; }
     <div class="cap" aria-live="polite"><span class="num"></span><span class="more" hidden>이것도 돼요</span><div class="txt"><p class="main"></p><p class="sub"></p></div></div>
     <div class="screen" role="img" aria-label="스스로그 앱 화면">
       <div class="zoom">
-        <img class="layer baseA" alt=""><img class="layer baseB" alt="" style="opacity:0"><div class="bar"><i></i></div><span class="barcount"></span><div class="dim"></div>
+        <img class="layer baseA" alt=""><img class="layer baseB" alt="" style="opacity:0"><img class="layer fix" alt="" style="opacity:0"><div class="bar"><i></i></div><span class="barcount"></span><div class="dim"></div>
         <img class="layer sheetA" alt="" style="opacity:0"><img class="layer sheetB" alt="" style="opacity:0"><img class="layer dialogA" alt="" style="opacity:0"><div class="spin"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19.5"></circle></svg></div><span class="dcount"></span>
         <div class="typebox"></div><div class="caret"></div><div class="flash"></div>
       </div>
@@ -683,7 +764,7 @@ body { margin: 0; }
     root.innerHTML = PLAYER_HTML;
     const q = (c) => root.querySelector(`.${c}`);
     const el = {};
-    ['screen', 'zoom', 'baseA', 'baseB', 'bar', 'barcount', 'dim', 'sheetA', 'sheetB', 'dialogA', 'spin', 'dcount', 'typebox', 'caret', 'flash', 'spot', 'ring', 'press', 'ripple', 'hold', 'finger', 'num', 'more', 'main', 'sub', 'prev', 'play', 'next', 'count', 'again']
+    ['screen', 'zoom', 'baseA', 'baseB', 'fix', 'bar', 'barcount', 'dim', 'sheetA', 'sheetB', 'dialogA', 'spin', 'dcount', 'typebox', 'caret', 'flash', 'spot', 'ring', 'press', 'ripple', 'hold', 'finger', 'num', 'more', 'main', 'sub', 'prev', 'play', 'next', 'count', 'again']
       .forEach((k) => { el[k] = q(k); });
     el.arc = el.hold.querySelector('.arc');
     el.barFill = el.bar.firstElementChild;
@@ -692,7 +773,7 @@ body { margin: 0; }
 
     // 그림 미리 받기
     const names = new Set();
-    STEPS.forEach((s) => { names.add(s.at.base); if (s.at.sheet) names.add(s.at.sheet); if (s.at.dialog) names.add(s.at.dialog); s.act.forEach(([k, a]) => { if (k === 'show' || k === 'dialog' || k === 'sheet') names.add(a); }); });
+    STEPS.forEach((s) => { names.add(s.at.base); if (s.at.sheet) names.add(s.at.sheet); if (s.at.dialog) names.add(s.at.dialog); s.act.forEach(([k, a]) => { if (k === 'show' || k === 'dialog' || k === 'sheet') names.add(a); if (k === 'scroll' && M.tall[a]) { names.add(a); if (M.tall[a].fix) names.add(M.tall[a].fix); if (M.tall[a].end) names.add(M.tall[a].end); } }); });
     Object.values(M.typing || {}).forEach((t) => { names.add(t.empty); names.add(t.done); });
     names.forEach((n) => { const i = new Image(); i.src = IMG(n); });
 
@@ -755,6 +836,7 @@ body { margin: 0; }
 
     function renderState(s) {
       applyBase(el.baseA, s.base, s.scroll);
+      el.fix.style.opacity = '0';
       el.baseA.style.opacity = '1'; el.baseB.style.opacity = '0'; el.baseB.style.transform = 'none';
       el.dim.style.opacity = String(dimOf(s));
       const bar = barSet(s.base, BARS[s.base] ? BARS[s.base].rest : 0);
@@ -782,12 +864,14 @@ body { margin: 0; }
       return true;
     }
     // 가운데 창 안의 진행 숫자: 캡처에서 지운 숫자 자리에 (있는 창만). v를 빼면 멈춰 있을 때 보일 값(rest)
+    // 숫자 모양: dec 소수 자리, unit 뒤에 붙는 말(MB), start 처음 값 (없으면 1부터 하나씩)
+    const countText = (c, v) => `${v.toFixed(c.dec || 0)} / ${c.total.toFixed(c.dec || 0)}${c.unit || ''}`;
     function placeCount(n, v) {
       const c = n && COUNTS[n];
       if (!c) return false;
       const { W, H } = size();
       Object.assign(el.dcount.style, { left: `${c.x * W}px`, top: `${c.cy * H}px`, fontSize: `${c.size * W}px` });
-      el.dcount.textContent = `${v === undefined ? c.rest : v} / ${c.total}`;
+      el.dcount.textContent = countText(c, v === undefined ? c.rest : v === 'first' ? (c.start ?? 1) : v);
       return true;
     }
     // 진행 막대: 바탕 화면에 막대가 있으면 자리를 맞추고 값(v / 전체)을 넣음. 없으면 숨김
@@ -804,7 +888,7 @@ body { margin: 0; }
     const barShow = (on) => Promise.all(['bar', 'barcount'].map((k) => anim(el[k], [{ opacity: el[k].style.opacity || '0' }, { opacity: on ? '1' : '0' }], { duration: 160 })));
     async function dialogIn(n) {
       await setSrc(el.dialogA, n);
-      const spin = placeSpin(n), count = placeCount(n, 1);
+      const spin = placeSpin(n), count = placeCount(n, 'first');
       await Promise.all([
         spin ? anim(el.spin, [{ opacity: '0' }, { opacity: '1' }], { duration: 220 }) : null,
         count ? anim(el.dcount, [{ opacity: '0' }, { opacity: '1' }], { duration: 220 }) : null,
@@ -824,7 +908,7 @@ body { margin: 0; }
       await anim(el.dialogA, [{ opacity: '1' }, { opacity: '0.35' }], { duration: 90 });
       await setSrc(el.dialogA, n);
       el.spin.style.opacity = placeSpin(n) ? '1' : '0';
-      el.dcount.style.opacity = placeCount(n, 1) ? '1' : '0';
+      el.dcount.style.opacity = placeCount(n, 'first') ? '1' : '0';
       await anim(el.dialogA, [{ opacity: '0.35' }, { opacity: '1' }], { duration: 140 });
     }
     async function sheetUp(n) {
@@ -974,6 +1058,10 @@ body { margin: 0; }
       },
       async scroll(n) { // 손가락으로 위로 밀어 내리기
         const t = M.tall[n], { W, H } = size();
+        if (t.fix) { // 머리·탭 줄은 그대로 두고 가운데만 내림. 긴 그림의 첫 화면 = 지금 화면이라 바꿔 끼워도 티가 안 남
+          await setSrc(el.fix, t.fix); el.fix.style.opacity = '1';
+          await applyBase(el.baseA, n, false);
+        }
         const s = { x: W * 0.5, y: H * 0.78 }, f = fingerAt({ cx: s.x, cy: s.y });
         el.finger.style.transform = tf(f);
         await anim(el.finger, [{ opacity: '0', transform: tf(f, 1.05) }, { opacity: '1', transform: tf(f, 0.92) }], { duration: 300 });
@@ -982,7 +1070,8 @@ body { margin: 0; }
           anim(el.baseA, [{ transform: tallShift(n, false) }, { transform: tallShift(n, true) }], { duration: 1100, easing: 'cubic-bezier(.45,.05,.25,1)' }),
           anim(el.finger, [{ transform: tf(f, 0.92), opacity: '1' }, { transform: tf(up, 0.92), opacity: '1', offset: 0.55 }, { transform: tf(up, 1), opacity: '0' }], { duration: 900, easing: 'ease-in-out' }),
         ]);
-        cur.scroll = 1;
+        if (t.end) { await applyBase(el.baseA, t.end, false); el.fix.style.opacity = '0'; cur.base = t.end; cur.scroll = 0; } // 끝 화면 = 따로 찍은 화면
+        else cur.scroll = 1;
       },
       async spot(name) {
         setBox(el.spot, px(name), 0, true);
@@ -998,7 +1087,8 @@ body { margin: 0; }
       async count() { // 가운데 창의 진행 숫자가 하나씩 올라감 (사진·문서 하나씩)
         const c = COUNTS[cur.dialog];
         if (!c) return;
-        for (let i = 2; i <= c.total; i++) { await wait(c.ms / c.total); el.dcount.textContent = `${i} / ${c.total}`; }
+        const step = c.step || 1, from = c.start ?? 1, n = Math.round((c.total - from) / step);
+        for (let k = 1; k <= n; k++) { await wait(c.ms / n); el.dcount.textContent = countText(c, from + k * step); }
       },
       async fill() { // 진행 막대가 한 칸씩 부드럽게 차오르고 숫자가 함께 올라감 (사진 하나씩)
         const b = BARS[cur.base];
@@ -1083,7 +1173,8 @@ body { margin: 0; }
     // 멈춰 있을 때: 손가락이 누를 곳 위에 머묾 (따라 하기 좋게)
     function showHint(i) {
       const s = STEPS[i];
-      renderState(Object.assign({}, s.at, s.act.some(([k]) => k === 'scroll') ? { scroll: 1 } : {}));
+      const sc = s.act.find(([k]) => k === 'scroll'), te = sc && M.tall[sc[1]] && M.tall[sc[1]].end;
+      renderState(Object.assign({}, s.at, sc ? (te ? { base: te } : { scroll: 1 }) : {}));
       if (s.act.some(([k]) => k === 'swipe')) { // 사진 넘기기: 사진 오른쪽에 손가락
         const b = px('photo'), { W } = size();
         el.finger.style.transform = tf(fingerAt({ cx: W * 0.8, cy: b.y + b.h * 0.55 })); el.finger.style.opacity = '1';
@@ -1105,7 +1196,7 @@ body { margin: 0; }
       playing = true; ended = false;
       try {
         renderState(STEPS[from].at); setStep(from);
-        if (STEPS[from].act.some(([k]) => k === 'count')) placeCount(STEPS[from].at.dialog, 1); // 이 단계부터 재생하면 진행 숫자는 1부터
+        if (STEPS[from].act.some(([k]) => k === 'count')) placeCount(STEPS[from].at.dialog, 'first'); // 이 단계부터 재생하면 진행 숫자는 1부터
         for (let i = from; i < STEPS.length; i++) {
           if (i > from) {
             await Promise.all(['ring', 'spot'].filter((k) => el[k].style.opacity !== '0')

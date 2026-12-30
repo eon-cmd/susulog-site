@@ -373,4 +373,5 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   .beta { padding-block: 36px 48px; }
   .step-actions { flex-direction: row; }
   .step-actions .btn { min-width: 200px; }
+  .hero-text .notice { margin-top: 4px; }
 }

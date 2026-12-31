@@ -82,6 +82,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
 .hero-text { display: flex; flex-direction: column; gap: 12px; }
 .tagline { color: var(--sub); }
 
+/* 스토어 공식 배지: 두 회사가 주는 그림 그대로, 보이는 높이 44로 같게. 애플을 먼저 둠(애플 마케팅 지침) */
+.store-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.store-badges a { display: block; height: 44px; }
+.store-badges img { display: block; }
+/* 구글 그림(646×250)은 위아래에 빈칸 29가 들어 있어 그만큼 끌어 올림 */
+.store-badges .badge-play { margin-top: -7px; }
+
 .features { list-style: none; padding: 0; display: flex; flex-direction: column; }
 .features li { display: flex; gap: 12px; padding: 14px; }
 .features li + li { border-top: 1px solid var(--divider); }
@@ -373,5 +380,4 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-
   .beta { padding-block: 36px 48px; }
   .step-actions { flex-direction: row; }
   .step-actions .btn { min-width: 200px; }
-  .hero-text .notice { margin-top: 4px; }
 }
